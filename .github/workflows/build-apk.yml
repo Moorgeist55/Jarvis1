@@ -1,0 +1,42 @@
+name: Build German Female Jarvis APK
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Hologramm-Bild für alle Zustände übernehmen & einfärben
+        run: |
+          sudo apt-get update && sudo apt-get install -y imagemagick
+          convert assets/images/jarvis_male_hologram.png assets/images/jarvis_male_hologram.png
+          convert assets/images/jarvis_male_hologram.png -modulate 100,120,35 assets/images/jarvis_male_hologram_gold.png
+          convert assets/images/jarvis_male_hologram.png -modulate 100,120,165 assets/images/jarvis_male_hologram_purple.png
+
+      - name: Stimme, Spracherkennung & HUD auf Deutsch umstellen
+        run: |
+          find lib/ -type f -name "*.dart" -exec sed -i 's/en-GB-RyanNeural/de-DE-KatjaNeural/g' {} +
+          find lib/ -type f -name "*.dart" -exec sed -i 's/en-IE-EmilyNeural/de-DE-KatjaNeural/g' {} +
+          find lib/ -type f -name "*.dart" -exec sed -i 's/en-US/de-DE/g' {} +
+          find lib/ -type f -name "*.dart" -exec sed -i 's/en-GB/de-DE/g' {} +
+          find android/ -type f -name "*.kt" -exec sed -i 's/en-US/de-DE/g' {} +
+          find lib/ -type f -name "*.dart" -exec sed -i 's/ALWAYS-ON: ON/DAUERBETRIEB: AN/g' {} +
+          find lib/ -type f -name "*.dart" -exec sed -i 's/ALWAYS-ON/DAUERBETRIEB/g' {} +
+          find lib/ -type f -name "*.dart" -exec sed -i 's/SELF EVOLVE/SELBST-UPDATE/g' {} +
+          find lib/ -type f -name "*.dart" -exec sed -i 's/AIR GESTURES/LUFTGESTEN/g' {} +
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+      - run: flutter pub get
+      - run: flutter build apk --release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Jarvis-Deutsch-Hologramm-APK
+          path: build/app/outputs/flutter-apk/app-release.apk
