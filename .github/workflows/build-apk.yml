@@ -15,7 +15,7 @@ jobs:
           convert assets/images/jarvis_male_hologram.png -modulate 100,120,35 assets/images/jarvis_male_hologram_gold.png
           convert assets/images/jarvis_male_hologram.png -modulate 100,120,165 assets/images/jarvis_male_hologram_purple.png
 
-      - name: Stimme, Spracherkennung & HUD auf Deutsch umstellen
+      - name: Stimme, Spracherkennung & alle JARVIS-Prompts auf Deutsch erzwingen
         run: |
           find lib/ -type f -name "*.dart" -exec sed -i 's/en-GB-RyanNeural/de-DE-KatjaNeural/g' {} +
           find lib/ -type f -name "*.dart" -exec sed -i 's/en-IE-EmilyNeural/de-DE-KatjaNeural/g' {} +
@@ -26,6 +26,15 @@ jobs:
           find lib/ -type f -name "*.dart" -exec sed -i 's/ALWAYS-ON/DAUERBETRIEB/g' {} +
           find lib/ -type f -name "*.dart" -exec sed -i 's/SELF EVOLVE/SELBST-UPDATE/g' {} +
           find lib/ -type f -name "*.dart" -exec sed -i 's/AIR GESTURES/LUFTGESTEN/g' {} +
+          python3 -c '
+          with open("lib/services/ai_service.dart", "r") as f:
+              code = f.read()
+          code = code.replace("You are J.A.R.V.I.S.", "You are J.A.R.V.I.S. CRITICAL INSTRUCTION: Always respond in natural, fluent German (Deutsch) for every reply and spoken output! Never reply in English.")
+          code = code.replace("Primary Language: English", "Primary Language: German (Always reply in German)")
+          code = code.replace("in English", "in German (Deutsch)")
+          with open("lib/services/ai_service.dart", "w") as f:
+              f.write(code)
+          '
 
       - uses: actions/setup-java@v4
         with:
