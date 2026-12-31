@@ -235,7 +235,7 @@ class VoiceService {
     try {
       final translated = await AiService.instance
           .chat(
-            [
+           messages: [
               {
                 'role': 'system',
                 'content':
