@@ -29,9 +29,13 @@ jobs:
           python3 -c '
           with open("lib/services/ai_service.dart", "r") as f:
               code = f.read()
-          code = code.replace("You are J.A.R.V.I.S.", "You are J.A.R.V.I.S. CRITICAL INSTRUCTION: Always respond in natural, fluent German (Deutsch) for every reply and spoken output! Never reply in English.")
-          code = code.replace("Primary Language: English", "Primary Language: German (Always reply in German)")
-          code = code.replace("in English", "in German (Deutsch)")
+          target = "interpretJarvisCommand"
+          idx = code.find(target)
+          if idx != -1:
+              sp_idx = code.find("final systemPrompt = \x27\x27\x27", idx)
+              if sp_idx != -1:
+                  insert_pos = sp_idx + len("final systemPrompt = \x27\x27\x27")
+                  code = code[:insert_pos] + "\nCRITICAL INSTRUCTION: You MUST ALWAYS respond and speak exclusively in fluent, natural German (Deutsch)! Never write or speak English!\n" + code[insert_pos:]
           with open("lib/services/ai_service.dart", "w") as f:
               f.write(code)
           '
