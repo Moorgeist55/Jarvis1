@@ -1,4 +1,4 @@
-name: Build German Female Jarvis APK
+name: Build Full German Female Jarvis APK
 on:
   workflow_dispatch:
 
@@ -15,18 +15,17 @@ jobs:
           convert assets/images/jarvis_male_hologram.png -modulate 100,120,35 assets/images/jarvis_male_hologram_gold.png
           convert assets/images/jarvis_male_hologram.png -modulate 100,120,165 assets/images/jarvis_male_hologram_purple.png
 
-      - name: Stimme, Spracherkennung & alle JARVIS-Prompts auf Deutsch erzwingen
+      - name: Komplettes UI, Stimme, Spracherkennung & Prompts auf Deutsch umstellen
         run: |
           find lib/ -type f -name "*.dart" -exec sed -i 's/en-GB-RyanNeural/de-DE-KatjaNeural/g' {} +
           find lib/ -type f -name "*.dart" -exec sed -i 's/en-IE-EmilyNeural/de-DE-KatjaNeural/g' {} +
           find lib/ -type f -name "*.dart" -exec sed -i 's/en-US/de-DE/g' {} +
           find lib/ -type f -name "*.dart" -exec sed -i 's/en-GB/de-DE/g' {} +
           find android/ -type f -name "*.kt" -exec sed -i 's/en-US/de-DE/g' {} +
-          find lib/ -type f -name "*.dart" -exec sed -i 's/ALWAYS-ON: ON/DAUERBETRIEB: AN/g' {} +
-          find lib/ -type f -name "*.dart" -exec sed -i 's/ALWAYS-ON/DAUERBETRIEB/g' {} +
-          find lib/ -type f -name "*.dart" -exec sed -i 's/SELF EVOLVE/SELBST-UPDATE/g' {} +
-          find lib/ -type f -name "*.dart" -exec sed -i 's/AIR GESTURES/LUFTGESTEN/g' {} +
           python3 -c '
+          import glob, re
+
+          # 1. AI System-Prompt auf Deutsch erzwingen
           with open("lib/services/ai_service.dart", "r") as f:
               code = f.read()
           target = "interpretJarvisCommand"
@@ -35,9 +34,56 @@ jobs:
               sp_idx = code.find("final systemPrompt = \x27\x27\x27", idx)
               if sp_idx != -1:
                   insert_pos = sp_idx + len("final systemPrompt = \x27\x27\x27")
-                  code = code[:insert_pos] + "\nCRITICAL INSTRUCTION: You MUST ALWAYS respond and speak exclusively in fluent, natural German (Deutsch)! Never write or speak English!\n" + code[insert_pos:]
+                  code = code[:insert_pos] + "\nCRITICAL INSTRUCTION: You MUST ALWAYS respond and speak exclusively in fluent, natural German (Deutsch) without saying Sir! Never write or speak English!\n" + code[insert_pos:]
           with open("lib/services/ai_service.dart", "w") as f:
               f.write(code)
+
+          # 2. UI-Buttons, Menüs, Einstellungen & Vorlagen übersetzen
+          translations = {
+              "ALWAYS-ON: ON": "DAUERBETRIEB: AN",
+              "ALWAYS-ON": "DAUERBETRIEB",
+              "SELF EVOLVE": "SELBST-UPDATE",
+              "AIR GESTURES": "LUFTGESTEN",
+              "TAP SCREEN TO COMMUNICATE": "TIPPE AUF DEN BILDSCHIRM ZUM SPRECHEN",
+              "Ask anything...": "Frag mich etwas...",
+              "Morning Briefing Available": "Morgen-Briefing verfügbar",
+              "MORNING BRIEFING AVAILABLE": "MORGEN-BRIEFING VERFÜGBAR",
+              "Accessibility service is off": "Bedienungshilfen sind ausgeschaltet",
+              "Tap to open phone settings and enable it": "Tippen, um die Handy-Einstellungen zu öffnen",
+              "AI INTELLIGENCE ENGINE": "KI-INTELLIGENZ-ENGINE",
+              "Model Provider Preset": "KI-Anbieter-Vorlage",
+              "API key": "API-Schlüssel",
+              "Model": "Modell",
+              "Save": "Speichern",
+              "Saved": "Gespeichert",
+              "AUTONOMOUS J.A.R.V.I.S. CORE": "AUTONOMER J.A.R.V.I.S.-KERN",
+              "Always-On Continuous Listening": "Dauerhaftes Zuhören (Always-On)",
+              "Ultra-Realistic Studio Neural Voice": "Ultrarealistische Studio-Stimme",
+              "Personality Archetype": "Persönlichkeits-Typ",
+              "SELF-EVOLVING WORKFLOWS (HERMES ENGINE)": "SELBSTLERNENDE WORKFLOWS (HERMES)",
+              "Save Changes to SOUL.md": "Änderungen in SOUL.md speichern",
+              "Save Changes to USER.md": "Änderungen in USER.md speichern",
+              "Settings": "Einstellungen",
+              "Clear Chat": "Chat löschen",
+              "Task History": "Aufgabenverlauf",
+              "Permissions": "Berechtigungen",
+              "Smart Home": "Smart Home",
+              "Execute": "Ausführen",
+              "ACT": "START",
+              "Preferred Title: Sir": "Bevorzugte Anrede: Du (ohne Sir)",
+              "Address the operator respectfully as \"sir\"": "Sprich den Nutzer freundlich mit Du an (ohne Sir)"
+          }
+
+          for path in glob.glob("lib/**/*.dart", recursive=True):
+              with open(path, "r") as f:
+                  content = f.read()
+              new_content = content
+              for eng, deu in translations.items():
+                  new_content = new_content.replace("\x27" + eng + "\x27", "\x27" + deu + "\x27")
+                  new_content = new_content.replace("\"" + eng + "\"", "\"" + deu + "\"")
+              if new_content != content:
+                  with open(path, "w") as f:
+                      f.write(new_content)
           '
 
       - uses: actions/setup-java@v4
@@ -51,5 +97,5 @@ jobs:
       - run: flutter build apk --release --android-skip-build-dependency-validation
       - uses: actions/upload-artifact@v4
         with:
-          name: Jarvis-Deutsch-Hologramm-APK
+          name: Jarvis-Komplett-Deutsch-APK
           path: build/app/outputs/flutter-apk/app-release.apk
