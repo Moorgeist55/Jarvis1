@@ -235,14 +235,8 @@ class VoiceService {
     try {
       final translated = await AiService.instance
           .chat(
-           messages: [
-              {
-                'role': 'system',
-                'content':
-                    'Übersetze den folgenden Satz ins natürliche, gesprochene Deutsch (weibliche KI-Assistentin, ohne "Sir"). Gib NUR die deutsche Übersetzung zurück, sonst nichts.'
-              },
-              {'role': 'user', 'content': text},
-            ],
+           message:
+                    'Übersetze den folgenden Satz ins natürliche, gesprochene Deutsch (weibliche KI-Assistentin, ohne "Sir"). Gib NUR die deutsche Übersetzung zurück, sonst nichts.:$text',
           )
           .timeout(const Duration(seconds: 4));
       final cleanTrans = sanitizeForSpeech(translated);
