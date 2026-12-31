@@ -223,22 +223,22 @@ class VoiceService {
         .trim();
   }
 
-  /// Erkennt englische System-/Modul-Sätze und übersetzt sie vor dem Vorlesen ins Deutsche.
+    /// Erkennt englische System-/Sensor-Sätze zuverlässig und übersetzt sie vor dem Vorlesen ins Deutsche.
   Future<String> _ensureGermanSpeech(String text) async {
-    final englishMarkers = RegExp(
-      r'\b(the|you|your|have|has|are|is|no|new|messages|notifications|emails|sir|standing|listening|active|engaged|executing|aborting|protocol|mode|please|configure|api|error|failed|weather|battery|charging|ready|welcome|good\s+morning|good\s+evening|good\s+afternoon)\b',
+    final alreadyGerman = RegExp(
+      r'([äöüßÄÖÜ]|\b(guten|hallo|dein|deine|deinen|alle|systeme|terminkalender|einsatzbereit|donnerstag|montag|dienstag|mittwoch|freitag|samstag|sonntag|januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember|uhr|keine|neue|nachrichten|bereit|aktiviert|deaktiviert|ladegerät|verbunden|getrennt|prozent|ich|du|wir|nicht|und|oder|für|mit|auf|aus|ein|eine|einen|einem|einer|zum|zur|mir|dir|bitte|danke)\b)',
       caseSensitive: false,
     );
-    if (!englishMarkers.hasMatch(text)) {
+    if (alreadyGerman.hasMatch(text)) {
       return text;
     }
     try {
       final translated = await AiService.instance
           .chat(
-           message:
-                    'Übersetze den folgenden Satz ins natürliche, gesprochene Deutsch (weibliche KI-Assistentin, ohne "Sir"). Gib NUR die deutsche Übersetzung zurück, sonst nichts.:$text',
+            message:
+                'Übersetze den folgenden englischen System-Satz ins natürliche, kurze Deutsch (weibliche KI-Assistentin, ohne "Sir"). Gib NUR die deutsche Übersetzung zurück: $text',
           )
-          .timeout(const Duration(seconds: 4));
+          .timeout(const Duration(seconds: 8));
       final cleanTrans = sanitizeForSpeech(translated);
       if (cleanTrans.isNotEmpty && !cleanTrans.toLowerCase().contains('error')) {
         return cleanTrans;
@@ -257,6 +257,7 @@ class VoiceService {
     }
 
     await stopSpeaking();
+    await Future.delayed(const Duration(milliseconds: 120));
     isSpeaking.value = true;
 
     try {
