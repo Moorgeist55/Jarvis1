@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_tts/flutter_tts.dart';
 import 'package:permission_handler/permission_handler.dart';
 
+import 'ai_service.dart';
 import 'edge_tts_service.dart';
 import 'settings_service.dart';
 
@@ -77,7 +78,6 @@ class VoiceService {
       final status = await Permission.microphone.request();
       return status.isGranted;
     } catch (_) {
-      // Gracefully allow mock/headless testing environments where permission channel is unmocked
       return true;
     }
   }
@@ -96,61 +96,34 @@ class VoiceService {
   }
 
   Future<void> initTts({String? voiceProfile}) async {
-    final profile = voiceProfile ?? SettingsService.instance.jarvisVoice;
     try {
-      switch (profile) {
-        case 'friday':
-          await _tts.setLanguage('en-IE');
-          await _tts.setPitch(1.05);
-          await _tts.setSpeechRate(0.52);
-          break;
-        case 'stark':
-          await _tts.setLanguage('en-US');
-          await _tts.setPitch(0.95);
-          await _tts.setSpeechRate(0.55);
-          break;
-        case 'kip':
-          await _tts.setLanguage('en-GB');
-          await _tts.setPitch(0.78);
-          await _tts.setSpeechRate(0.48);
-          break;
-        case 'cortana':
-          await _tts.setLanguage('en-US');
-          await _tts.setPitch(1.10);
-          await _tts.setSpeechRate(0.52);
-          break;
-        case 'paul':
-        default:
-          await _tts.setLanguage('en-GB');
-          await _tts.setPitch(0.86);
-          await _tts.setSpeechRate(0.48);
+      await _tts.setLanguage('de-DE');
+      await _tts.setPitch(1.05);
+      await _tts.setSpeechRate(0.50);
 
-          try {
-            final dynamic voices = await _tts.getVoices;
-            if (voices is List && voices.isNotEmpty) {
-              for (final v in voices) {
-                if (v is Map) {
-                  final name = (v['name'] ?? '').toString().toLowerCase();
-                  final locale = (v['locale'] ?? '').toString().toLowerCase();
-                  if (locale.contains('en-gb') || locale.contains('en_gb')) {
-                    if (name.contains('gbd') ||
-                        name.contains('gbb') ||
-                        name.contains('male') ||
-                        name.contains('-r-') ||
-                        name.contains('language') && name.contains('b')) {
-                      await _tts.setVoice({
-                        'name': v['name'].toString(),
-                        'locale': v['locale'].toString(),
-                      });
-                      break;
-                    }
-                  }
+      try {
+        final dynamic voices = await _tts.getVoices;
+        if (voices is List && voices.isNotEmpty) {
+          for (final v in voices) {
+            if (v is Map) {
+              final name = (v['name'] ?? '').toString().toLowerCase();
+              final locale = (v['locale'] ?? '').toString().toLowerCase();
+              if (locale.contains('de-de') || locale.contains('de_de')) {
+                if (name.contains('female') ||
+                    name.contains('deb') ||
+                    name.contains('dea') ||
+                    name.contains('-f-')) {
+                  await _tts.setVoice({
+                    'name': v['name'].toString(),
+                    'locale': v['locale'].toString(),
+                  });
+                  break;
                 }
               }
             }
-          } catch (_) {}
-          break;
-      }
+          }
+        }
+      } catch (_) {}
 
       await _tts.awaitSpeakCompletion(true);
 
@@ -179,7 +152,7 @@ class VoiceService {
       _ttsReady = true;
     } catch (_) {
       try {
-        await _tts.setLanguage('en-US');
+        await _tts.setLanguage('de-DE');
         _ttsReady = true;
       } catch (_) {
         _ttsReady = false;
@@ -187,14 +160,11 @@ class VoiceService {
     }
   }
 
-  /// Forces re-initialization of TTS with a new voice profile.
   Future<void> reconfigureVoice([String? profile]) async {
     _ttsReady = false;
     await initTts(voiceProfile: profile);
   }
 
-  /// Starts native continuous speech recognition.
-  /// [onResult] receives primary recognized words, isFinal, and N-best candidates.
   Future<bool> startListening({
     required void Function(String words, bool isFinal, List<String> candidates) onResult,
     bool continuous = true,
@@ -203,7 +173,6 @@ class VoiceService {
     if (!await initSpeech()) return false;
     onSpeechResult = onResult;
     if (_listening && continuous && !manual) {
-      // Already running continuous listening loop
       return true;
     }
     try {
@@ -224,8 +193,6 @@ class VoiceService {
     }
   }
 
-  /// Notifies the native audio engine that media/music playback has started
-  /// so that speech recognition yields audio focus to YouTube/Spotify.
   Future<void> notifyMediaPlaybackStarted({Duration duration = const Duration(seconds: 45)}) async {
     try {
       await _nativeSpeechChannel.invokeMethod('notifyMediaStarted', {
@@ -234,7 +201,6 @@ class VoiceService {
     } catch (_) {}
   }
 
-  /// Stops speech recognition immediately.
   Future<void> stopListening() async {
     _listening = false;
     listeningNotifier.value = false;
@@ -244,8 +210,6 @@ class VoiceService {
     } catch (_) {}
   }
 
-  /// Sanitizes text so speech synthesizers pronounce acronyms like Jarvis naturally
-  /// instead of spelling out letters like "J dot A dot R dot V dot I dot S".
   String sanitizeForSpeech(String text) {
     return text
         .replaceAll(RegExp(r'J\.A\.R\.V\.I\.S\.?', caseSensitive: false), 'Jarvis')
@@ -259,11 +223,40 @@ class VoiceService {
         .trim();
   }
 
+  /// Erkennt englische System-/Modul-Sätze und übersetzt sie vor dem Vorlesen ins Deutsche.
+  Future<String> _ensureGermanSpeech(String text) async {
+    final englishMarkers = RegExp(
+      r'\b(the|you|your|have|has|are|is|no|new|messages|notifications|emails|sir|standing|listening|active|engaged|executing|aborting|protocol|mode|please|configure|api|error|failed|weather|battery|charging|ready|welcome|good\s+morning|good\s+evening|good\s+afternoon)\b',
+      caseSensitive: false,
+    );
+    if (!englishMarkers.hasMatch(text)) {
+      return text;
+    }
+    try {
+      final translated = await AiService.instance
+          .chat(
+            [
+              {
+                'role': 'system',
+                'content':
+                    'Übersetze den folgenden Satz ins natürliche, gesprochene Deutsch (weibliche KI-Assistentin, ohne "Sir"). Gib NUR die deutsche Übersetzung zurück, sonst nichts.'
+              },
+              {'role': 'user', 'content': text},
+            ],
+          )
+          .timeout(const Duration(seconds: 4));
+      final cleanTrans = sanitizeForSpeech(translated);
+      if (cleanTrans.isNotEmpty && !cleanTrans.toLowerCase().contains('error')) {
+        return cleanTrans;
+      }
+    } catch (_) {}
+    return text;
+  }
+
   Future<void> speak(String text) async {
-    final clean = sanitizeForSpeech(text);
+    var clean = sanitizeForSpeech(text);
     if (clean.isEmpty) return;
 
-    // Temporarily pause microphone while speaking to eliminate echo and feedback
     final wasListening = _listening;
     if (wasListening) {
       await stopListening();
@@ -273,7 +266,8 @@ class VoiceService {
     isSpeaking.value = true;
 
     try {
-      // 1. Try Ultra-Realistic Studio Neural Voice if enabled
+      clean = await _ensureGermanSpeech(clean);
+
       if (SettingsService.instance.useNeuralVoice) {
         try {
           final played = await EdgeTtsService.instance.speak(clean);
@@ -285,7 +279,6 @@ class VoiceService {
         }
       }
 
-      // 2. Fall back to local FlutterTts (offline safe)
       await initTts();
       if (!_ttsReady) {
         return;
@@ -293,7 +286,6 @@ class VoiceService {
       try {
         _speakCompleter = Completer<void>();
         await _tts.speak(clean);
-        // Wait for audio synthesis and speaker playback to finish completely
         await _speakCompleter?.future;
       } catch (_) {
       } finally {
@@ -315,3 +307,5 @@ class VoiceService {
     } catch (_) {}
   }
 }
+
+
