@@ -8,16 +8,15 @@ import 'sentry_service.dart';
 import 'smart_home_service.dart';
 import 'system_control_service.dart';
 
-/// An autonomous workflow/protocol evolved by J.A.R.V.I.S. (Hermes Agent pattern).
-/// Sets system settings, hardware parameters, and executes routines.
+/// Ein autonomer Workflow / ein Protokoll von J.A.R.V.I.S. (Hermes Agent Pattern).
 class JarvisWorkflow {
   final String id;
   final String name;
   final List<String> triggerKeywords;
   final String description;
-  final double? volume; // 0.0 to 1.0, null if unchanged
-  final double? brightness; // 0.0 to 1.0, null if unchanged
-  final bool? torch; // true = on, false = off, null = unchanged
+  final double? volume;
+  final double? brightness;
+  final bool? torch;
   final String spokenConfirmation;
 
   const JarvisWorkflow({
@@ -79,14 +78,11 @@ class JarvisWorkflow {
   }
 }
 
-/// Self-Evolving Workflow Engine (Hermes Pattern):
-/// Autonomously manages and triggers multi-parameter device protocols
-/// such as Study Mode, Night Mode, Focus Mode, and custom user routines.
 class WorkflowService extends ChangeNotifier {
   WorkflowService._();
   static final WorkflowService instance = WorkflowService._();
 
-  static const _storageKey = 'jarvis_workflows_v1';
+  static const _storageKey = 'jarvis_workflows_v2_de';
   final List<JarvisWorkflow> _workflows = [];
   bool _initialized = false;
 
@@ -120,24 +116,6 @@ class WorkflowService extends ChangeNotifier {
     if (_workflows.isEmpty || !_workflows.any((w) => w.id == 'sentry')) {
       _seedDefaults();
       await _persist();
-    } else {
-      // Sanitize any existing cached workflows to eliminate false-positive collision keywords
-      var modified = false;
-      for (var i = 0; i < _workflows.length; i++) {
-        final w = _workflows[i];
-        if (w.id == 'study') {
-          final cleaned = w.triggerKeywords
-              .where((k) => k != 'learn' && k != 'read' && k != 'reading')
-              .toList();
-          if (cleaned.length != w.triggerKeywords.length) {
-            _workflows[i] = w.copyWith(triggerKeywords: cleaned);
-            modified = true;
-          }
-        }
-      }
-      if (modified) {
-        await _persist();
-      }
     }
   }
 
@@ -145,67 +123,97 @@ class WorkflowService extends ChangeNotifier {
     _workflows.addAll([
       const JarvisWorkflow(
         id: 'study',
-        name: 'Study Protocol',
-        triggerKeywords: ['study', 'studying', 'exam', 'exams', 'study mode', 'study protocol', 'study session', 'start studying'],
-        description: 'Mutes distracting audio and tunes screen luminosity to 45% for reading.',
+        name: 'Lern-Protokoll',
+        triggerKeywords: [
+          'lernen',
+          'lernmodus',
+          'lernprotokoll',
+          'prüfung',
+          'study',
+          'study mode',
+          'study protocol',
+        ],
+        description: 'Schaltet störende Töne stumm und stellt die Bildschirmhelligkeit auf 45 % zum Lesen ein.',
         volume: 0.0,
         brightness: 0.45,
         torch: false,
         spokenConfirmation:
-            'Study Protocol is now active, sir. Screen brightness is calibrated to 45 percent and distracting audio is muted so you can focus completely. Best of luck with your study session, sir. Let me know if you need anything else.',
+            'Das Lern-Protokoll ist jetzt aktiv. Die Bildschirmhelligkeit wurde auf 45 Prozent eingestellt und störende Töne sind stummgeschaltet, damit du dich voll konzentrieren kannst. Viel Erfolg beim Lernen.',
       ),
       const JarvisWorkflow(
         id: 'night',
-        name: 'Night / Sleep Protocol',
-        triggerKeywords: ['sleep', 'sleeping', 'bedtime', 'goodnight', 'night mode', 'night protocol', 'sleep mode', 'sleep protocol', 'go to sleep'],
-        description: 'Sets display to minimal brightness, silences audio, and turns off torch.',
+        name: 'Nacht- / Schlaf-Protokoll',
+        triggerKeywords: [
+          'schlafen',
+          'schlafmodus',
+          'gute nacht',
+          'nachtmodus',
+          'nachtprotokoll',
+          'sleep',
+          'goodnight',
+          'night mode',
+          'night protocol',
+        ],
+        description: 'Dimmt das Display auf Minimum, schaltet Audio stumm und deaktiviert die Taschenlampe.',
         volume: 0.0,
         brightness: 0.05,
         torch: false,
         spokenConfirmation:
-            'Night Protocol engaged, sir. Display is dimmed to minimum luminosity, audio is silenced, and flashlight is deactivated. Have a restful night, sir. Sleep well.',
+            'Das Nacht-Protokoll ist aktiviert. Das Display wurde auf minimale Helligkeit gedimmt, der Ton ist stumm und die Taschenlampe ist aus. Ich wünsche eine erholsame Nacht.',
       ),
       const JarvisWorkflow(
         id: 'work',
-        name: 'Work / Focus Protocol',
-        triggerKeywords: ['work mode', 'work protocol', 'focus mode', 'focus protocol', 'meeting mode', 'deep work'],
-        description: 'Silences media alerts and balances workspace display brightness.',
+        name: 'Arbeits- / Fokus-Protokoll',
+        triggerKeywords: [
+          'arbeitsmodus',
+          'fokusmodus',
+          'fokusprotokoll',
+          'meeting',
+          'konzentration',
+          'work mode',
+          'focus mode',
+        ],
+        description: 'Schaltet Benachrichtigungen stumm und optimiert die Bildschirmhelligkeit zum Arbeiten.',
         volume: 0.05,
         brightness: 0.65,
         spokenConfirmation:
-            'Focus Protocol is active, sir. Alerts are muted and display is balanced for your workspace. Let me know if you need anything else, sir.',
+            'Das Fokus-Protokoll ist aktiv. Benachrichtigungen sind stummgeschaltet und das Display ist für deine Arbeit optimiert. Sag Bescheid, wenn du etwas brauchst.',
       ),
       const JarvisWorkflow(
         id: 'cinema',
-        name: 'Cinema Protocol',
-        triggerKeywords: ['cinema', 'cinema mode', 'cinema protocol', 'movie mode', 'theatre mode', 'theater mode'],
-        description: 'Elevates acoustics to 70% and dims screen for immersive viewing.',
+        name: 'Kino-Protokoll',
+        triggerKeywords: [
+          'kino',
+          'kinomodus',
+          'kinoprotokoll',
+          'filmmodus',
+          'cinema',
+          'cinema mode',
+          'movie mode',
+        ],
+        description: 'Erhöht die Lautstärke auf 70 % und dimmt das Display für ein optimales Filmerlebnis.',
         volume: 0.70,
         brightness: 0.20,
         spokenConfirmation:
-            'Cinema Protocol is engaged, sir. Display is dimmed and acoustics elevated to 70 percent. Enjoy your film, sir. I will be right here if you need anything.',
+            'Das Kino-Protokoll ist aktiviert. Das Display ist gedimmt und die Lautstärke auf 70 Prozent eingestellt. Viel Spaß beim Film.',
       ),
       const JarvisWorkflow(
         id: 'sentry',
-        name: 'Sentry Protocol (Tactical Watchdog)',
+        name: 'Wach-Protokoll (Sicherheitsüberwachung)',
         triggerKeywords: [
+          'wachmodus',
+          'wachprotokoll',
+          'überwachung',
+          'diebstahlschutz',
+          'handy bewachen',
           'sentry',
           'sentry mode',
           'sentry protocol',
-          'sentry protocal',
-          'century protocol',
-          'century mode',
-          'centry protocol',
-          'centry mode',
           'watchdog',
-          'anti theft',
-          'anti-theft',
-          'guard my phone',
-          'watch my phone',
         ],
-        description: 'Arms hardware motion sensors and front-camera security watchdog perimeter.',
+        description: 'Aktiviert Bewegungssensoren und Kamera-Überwachung als Diebstahlschutz.',
         spokenConfirmation:
-            'Sentry Protocol active, sir. Motion sensors armed. Security perimeter established.',
+            'Das Wach-Protokoll ist aktiv. Bewegungssensoren und Sicherheitsüberwachung sind scharfgeschaltet.',
       ),
     ]);
   }
@@ -219,15 +227,13 @@ class WorkflowService extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// Evaluates user speech to find a matching evolved workflow.
   JarvisWorkflow? findMatch(String speech) {
     final trimmed = speech.trim();
     if (trimmed.isEmpty) return null;
     final lower = trimmed.toLowerCase();
 
-    // Guard: Questions or educational inquiries MUST NEVER trigger a hardware workflow!
     final isQuestion = RegExp(
-      r'^(what|who|where|when|why|how|explain|tell\s+me|search|lookup|define|is\s+it|can\s+you|could\s+you|do\s+you)\b',
+      r'^(was|wer|wo|wann|warum|wie|erkläre|sag\s+mir|suche|kannst\s+du|what|who|where|when|why|how|explain|tell\s+me)\b',
       caseSensitive: false,
     ).hasMatch(lower);
     if (isQuestion) return null;
@@ -236,7 +242,6 @@ class WorkflowService extends ChangeNotifier {
       for (final kw in w.triggerKeywords) {
         final kwLower = kw.toLowerCase().trim();
         if (kwLower.isEmpty) continue;
-        // Whole-word or whole-phrase boundary match
         final pattern = RegExp(r'\b' + RegExp.escape(kwLower) + r'\b', caseSensitive: false);
         if (pattern.hasMatch(lower)) {
           return w;
@@ -246,11 +251,9 @@ class WorkflowService extends ChangeNotifier {
     return null;
   }
 
-  /// Executes a matched workflow on device hardware.
   Future<bool> executeWorkflow(JarvisWorkflow workflow) async {
     final system = SystemControlService.instance;
 
-    // 1. Audio volume
     if (workflow.volume != null) {
       if (workflow.volume! <= 0.0) {
         await system.setMuted(true);
@@ -260,19 +263,16 @@ class WorkflowService extends ChangeNotifier {
       }
     }
 
-    // 2. Screen brightness
     if (workflow.brightness != null) {
       await system.setBrightness(workflow.brightness!);
     }
 
-    // 3. Torch
     if (workflow.torch != null) {
       try {
         await ScreenAutomationService.instance.isServiceEnabled();
       } catch (_) {}
     }
 
-    // 4. Smart Home & IoT Automation Integration
     try {
       if (workflow.id == 'sentry') {
         await SentryService.instance.armSentry();
@@ -288,11 +288,11 @@ class WorkflowService extends ChangeNotifier {
     return true;
   }
 
-  /// Self-evolves: adds a newly learned user workflow.
   Future<void> learnWorkflow(JarvisWorkflow newWorkflow) async {
     _workflows.removeWhere((w) => w.id == newWorkflow.id);
     _workflows.add(newWorkflow);
     await _persist();
   }
 }
+
 
