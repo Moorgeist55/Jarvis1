@@ -69,16 +69,16 @@ class ChargingTelemetryService extends ChangeNotifier {
       _lastCoupledTime = DateTime.now();
       showCinematicHud.value = true;
       if (_voiceAnnouncements) {
-        final wattStr = _wattage > 0 ? '${_wattage.toStringAsFixed(1)} Watts' : 'nominal levels';
-        final tempStr = _temperatureC > 0 ? ', core temperature at ${_temperatureC.toStringAsFixed(1)}° Celsius' : '';
+        final wattStr = _wattage > 0 ? '${_wattage.toStringAsFixed(1)} Watt' : 'normaler Leistung';
+        final tempStr = _temperatureC > 0 ? ', Temperatur ${_temperatureC.toStringAsFixed(1)} Grad' : '';
         unawaited(EdgeTtsService.instance.speak(
-          'Arc reactor coupled, sir. Energy intake active at $wattStr. Power cells at $_batteryLevel percent$tempStr.',
+          'Ladekabel verbunden. Ich lade mit $wattStr. Akku bei $_batteryLevel Prozent$tempStr.',
         ));
       }
     } else {
       if (_voiceAnnouncements) {
         unawaited(EdgeTtsService.instance.speak(
-          'Arc reactor decoupled, sir. System running on internal reserves at $_batteryLevel percent power.',
+          'Ladekabel getrennt. Akku bei $_batteryLevel Prozent.',
         ));
       }
     }
@@ -116,9 +116,9 @@ class ChargingTelemetryService extends ChangeNotifier {
     final type = t['chargeType'] ?? 'Turbine Supply';
 
     if (chg) {
-      return 'Arc reactor telemetry, sir: Coupled to $type. Energy flow rate is ${watt.toStringAsFixed(1)} Watts. Current core storage stands at $lvl%, with thermals steady at ${temp.toStringAsFixed(1)}°C.';
+      return 'Das Handy lädt mit ${watt.toStringAsFixed(1)} Watt. Akku bei $lvl Prozent, Temperatur ${temp.toStringAsFixed(1)} Grad.';
     } else {
-      return 'Arc reactor core operational on internal storage at $lvl%, sir. Thermals stable at ${temp.toStringAsFixed(1)}°C. No external charging grid detected.';
+      return 'Das Handy lädt nicht. Akku bei $lvl Prozent, Temperatur ${temp.toStringAsFixed(1)} Grad.';
     }
   }
 }
