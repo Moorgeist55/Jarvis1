@@ -299,28 +299,28 @@ class PersonalityService extends ChangeNotifier {
 
   String getGeneralAck([String? task]) {
     final options = [
-      'Consider it done.',
-      'On it now.',
-      'Executing.',
-      'Understood.',
-      'Right on it.',
-      'Taking care of that.',
-      'Handling that for you.',
-      'Processing now.',
-      'Initiating right away.',
-      'Working on that now.',
+      'Wird erledigt.',
+      'Mache ich.',
+      'Bin dran.',
+      'Ich kümmere mich darum.',
+      'Alles klar.',
+      'Einen Moment.',
+      'Ich starte sofort.',
+      'Ich arbeite daran.',
+      'Sofort.',
+      'Bin schon dabei.',
     ];
     return _pick(options);
   }
 
   String getMusicAck(String songQuery) {
     final options = [
-      'Cueing up $songQuery for you.',
-      'Playing $songQuery now.',
-      'Putting on $songQuery.',
-      'Spinning up $songQuery right away.',
-      'Playing $songQuery, enjoy the track.',
-      'Starting $songQuery now.',
+      'Ich suche $songQuery für dich.',
+      'Ich spiele $songQuery.',
+      'Ich lege $songQuery auf.',
+      '$songQuery kommt sofort.',
+      'Viel Spaß mit $songQuery.',
+      'Ich starte $songQuery.',
     ];
     return _pick(options);
   }
@@ -337,24 +337,24 @@ class PersonalityService extends ChangeNotifier {
     if (topic != null && topic.trim().isNotEmpty) {
       final t = topic.trim();
       final options = [
-        'Sure $salutation, scanning the latest updates regarding $t for you right now.',
-        'Checking the wire for live news on $t, $salutation.',
-        'Gathering the latest $t dispatches for you, $salutation.',
-        'On it, $salutation. Pulling up current developments concerning $t.',
-        'Certainly $salutation, querying real-time reports on $t now.',
+        'Ich suche die neuesten Meldungen zu $t.',
+        'Ich prüfe die Nachrichten zu $t.',
+        'Ich sammle Neuigkeiten zu $t.',
+        'Ich schaue, was es zu $t gibt.',
+        'Ich rufe aktuelle Berichte zu $t ab.',
       ];
       return _pick(options);
     }
 
     final options = [
-      'Sure $salutation, let me pull up today\'s top news headlines for you right now.',
-      'Checking the major stories on the global wire $timeContext, $salutation.',
-      'Right away, $salutation. Gathering today\'s top breaking headlines.',
-      'Scanning the global wire for you, $salutation. One moment.',
-      'Certainly $salutation, let me see what is making the headlines today.',
-      'Querying today\'s global feeds for you now, $salutation.',
-      'On it, $salutation. Pulling up the latest news dispatches.',
-      'Accessing the global news wires, $salutation. One moment please.',
+      'Ich hole die Schlagzeilen von heute.',
+      'Ich schaue mir die wichtigsten Meldungen an.',
+      'Ich sammle die Top-Nachrichten.',
+      'Einen Moment, ich prüfe die Nachrichten.',
+      'Mal sehen, was heute Schlagzeilen macht.',
+      'Ich rufe die Nachrichten ab.',
+      'Ich hole die neuesten Meldungen.',
+      'Einen Moment, die Nachrichten kommen.',
     ];
     return _pick(options);
   }
@@ -370,22 +370,22 @@ class PersonalityService extends ChangeNotifier {
           .trim();
       if (clean.isNotEmpty && clean.length < 40) {
         final options = [
-          'Searching live web intelligence on $clean for you, $salutation.',
-          'Checking online records for $clean, $salutation. One moment.',
-          'Looking into $clean across live web sources right now, $salutation.',
-          'Querying live global information regarding $clean, $salutation.',
+          'Ich suche im Netz nach $clean.',
+          'Ich prüfe das zu $clean.',
+          'Ich schaue nach $clean.',
+          'Ich hole Informationen zu $clean.',
         ];
         return _pick(options);
       }
     }
 
     final options = [
-      'Searching the live web for that right now, $salutation.',
-      'Querying global web intelligence on that, $salutation.',
-      'Scanning live online records for you now, $salutation. One moment.',
-      'Investigating that across live sources for you, $salutation.',
-      'Looking into that right away, $salutation.',
-      'Certainly $salutation, accessing live web telemetry now.',
+      'Ich suche das im Netz.',
+      'Ich frage das ab.',
+      'Einen Moment, ich suche.',
+      'Ich forsche nach.',
+      'Ich schaue gleich nach.',
+      'Ich rufe die Informationen ab.',
     ];
     return _pick(options);
   }
@@ -413,31 +413,31 @@ class PersonalityService extends ChangeNotifier {
         cleanLower.contains('artificial intelligence') ||
         cleanLower.contains('ai')) {
       final options = [
-        'Ah, $clean. Let me break that down for you, $salutation.',
-        'Fascinating concept, $salutation. Synthesizing an intuitive explanation of $clean for you right now.',
-        'Looking into $clean for you, $salutation. Let me explain how it works.',
-        'Analyzing $clean for you right now, $salutation. One moment.',
+        'Zu $clean erkläre ich dir das gern.',
+        'Spannendes Thema. Ich erkläre dir $clean.',
+        'Ich erkläre dir, wie $clean funktioniert.',
+        'Einen Moment, ich sehe mir $clean an.',
       ];
       return _pick(options);
     }
 
     if (clean.isNotEmpty && clean.length < 35) {
       final options = [
-        'Looking into $clean for you right now, $salutation.',
-        'Let me pull up the details on $clean for you, $salutation.',
-        'Investigating that for you now, $salutation. One moment.',
-        'Checking knowledge records regarding $clean, $salutation.',
-        'On it, $salutation. Let me explain that for you.',
+        'Ich schaue nach $clean.',
+        'Ich hole die Details zu $clean.',
+        'Einen Moment, ich prüfe das.',
+        'Ich sehe nach, was ich zu $clean weiß.',
+        'Ich erkläre dir das.',
       ];
       return _pick(options);
     }
 
     final options = [
-      'Investigating that for you right now, $salutation.',
-      'Checking the records on that for you, $salutation. One moment.',
-      'Analyzing that for you now, $salutation.',
-      'Looking into that right away, $salutation.',
-      'Querying knowledge telemetry for you, $salutation.',
+      'Ich sehe mir das an.',
+      'Einen Moment, ich prüfe das.',
+      'Ich analysiere das.',
+      'Ich schaue gleich nach.',
+      'Ich rufe das ab.',
     ];
     return _pick(options);
   }
@@ -448,18 +448,18 @@ class PersonalityService extends ChangeNotifier {
     final salutation = name.isNotEmpty ? name : 'sir';
     if (arm) {
       final options = [
-        'Engaging Sentry Protocol now, $salutation. Motion watchdog armed and perimeter secured.',
-        'Sentry mode activated, $salutation. Optical sensors and movement detectors are on high alert.',
-        'Arming Sentry Protocol immediately, $salutation. Your device is under active watchdog surveillance.',
-        'Sentry Protocol active, $salutation. Any movement will trigger an immediate intruder capture.',
+        'Der Wachmodus ist an. Bewegungen werden überwacht.',
+        'Der Wachmodus ist aktiviert.',
+        'Ich bewache jetzt dein Handy.',
+        'Wachmodus an. Bei Bewegung wird ein Foto gemacht.',
       ];
       return _pick(options);
     } else {
       final options = [
-        'Standing down Sentry Protocol, $salutation. Security watchdog disarmed.',
-        'Sentry mode deactivated, $salutation. All sensors standing down to normal telemetry.',
-        'Disarming Sentry Protocol now, $salutation. Perimeter controls released.',
-        'Sentry Watchdog deactivated, $salutation. At your ease.',
+        'Der Wachmodus ist aus.',
+        'Wachmodus deaktiviert.',
+        'Die Überwachung ist beendet.',
+        'Ich habe den Wachmodus ausgeschaltet.',
       ];
       return _pick(options);
     }
@@ -471,9 +471,9 @@ class PersonalityService extends ChangeNotifier {
     final salutation = name.isNotEmpty ? name : 'sir';
     final locText = (location != null && location.trim().isNotEmpty) ? ' for ${location.trim()}' : '';
     final options = [
-      'Checking current meteorological readings$locText for you, $salutation.',
-      'Pulling up the latest atmospheric telemetry$locText, $salutation.',
-      'Scanning the weather radar$locText right now, $salutation.',
+      'Ich prüfe das Wetter$locText.',
+      'Ich hole die Wetterdaten$locText.',
+      'Ich schaue nach dem Wetter$locText.',
     ];
     return _pick(options);
   }
@@ -483,9 +483,9 @@ class PersonalityService extends ChangeNotifier {
     final name = getOperatorName();
     final salutation = name.isNotEmpty ? name : 'sir';
     final options = [
-      'Scanning device hardware diagnostics and memory telemetry, $salutation.',
-      'Checking internal system metrics, storage, and battery health for you, $salutation.',
-      'Querying onboard hardware telemetry, $salutation. One moment.',
+      'Ich prüfe dein Gerät.',
+      'Ich prüfe Speicher und Akku.',
+      'Einen Moment, ich lese die Gerätedaten.',
     ];
     return _pick(options);
   }
@@ -495,29 +495,29 @@ class PersonalityService extends ChangeNotifier {
     final name = getOperatorName();
     final salutation = name.isNotEmpty ? name : 'sir';
     final options = [
-      'Surveying your application screen time and daily usage statistics, $salutation.',
-      'Checking your most used applications and device interaction logs, $salutation.',
+      'Ich sehe mir deine Bildschirmzeit an.',
+      'Ich prüfe, welche Apps du am meisten nutzt.',
     ];
     return _pick(options);
   }
 
   String getAppAck(String appName) {
     final options = [
-      'Opening $appName now.',
-      'Launching $appName.',
-      'Bringing up $appName.',
-      'Pulling up $appName for you.',
-      'Loading $appName.',
+      'Ich öffne $appName.',
+      'Ich starte $appName.',
+      '$appName wird geöffnet.',
+      'Hier kommt $appName.',
+      '$appName wird geladen.',
     ];
     return _pick(options);
   }
 
   String getInstallAck(String targetApp) {
     final options = [
-      'Opening the Play Store for $targetApp.',
-      'Heading over to the store to get $targetApp for you.',
-      'Initiating installation for $targetApp.',
-      'Pulling up $targetApp on the Play Store.',
+      'Ich öffne den Play Store für $targetApp.',
+      'Ich suche $targetApp im Store.',
+      'Ich bereite die Installation von $targetApp vor.',
+      'Ich zeige $targetApp im Play Store.',
     ];
     return _pick(options);
   }
@@ -525,52 +525,52 @@ class PersonalityService extends ChangeNotifier {
   String getSystemAck(String action) {
     switch (action) {
       case 'volume_up':
-        return _pick(['Turning volume up.', 'Increasing volume.', 'Volume raised.']);
+        return _pick(['Lauter.']);
       case 'volume_down':
-        return _pick(['Lowering the volume.', 'Turning it down.', 'Volume lowered.']);
+        return _pick(['Leiser.']);
       case 'mute':
-        return _pick(['Muting audio.', 'Silence engaged.', 'Muted.']);
+        return _pick(['Ton ist aus.']);
       case 'unmute':
-        return _pick(['Audio restored.', 'Unmuting sound.', 'Unmuted.']);
+        return _pick(['Ton ist wieder an.']);
       case 'screenshot':
-        return _pick(['Screen captured.', 'Snapshot taken.', 'Screenshot captured.']);
+        return _pick(['Screenshot gemacht.']);
       case 'home':
-        return _pick(['Heading to home screen.', 'Navigating home.', 'Home screen.']);
+        return _pick(['Zum Startbildschirm.']);
       case 'back':
-        return _pick(['Stepping back.', 'Going back.', 'Previous screen.']);
+        return _pick(['Ich gehe zurück.']);
       default:
-        return _pick(['Adjusting system settings.', 'Executed.']);
+        return _pick(['Erledigt.']);
     }
   }
 
   String getStandDown() {
     final options = [
-      'Standing down. Call me anytime.',
-      'Understood, stepping back.',
-      'Going to sleep. Wake me anytime.',
-      'Resting now. Always here if you need me.',
-      'All quiet. Standing by.',
-      'Standing down. Have a good one.',
+      'Bis später. Ruf mich jederzeit.',
+      'Alles klar, ich halte mich zurück.',
+      'Ich ruhe. Weck mich jederzeit.',
+      'Ich bin da, wenn du mich brauchst.',
+      'Ich warte.',
+      'Mach’s gut.',
     ];
     return _pick(options);
   }
 
   String getFormFillAck() {
     final options = [
-      'Scanning the form fields and autofilling your details now.',
-      'Surveying the inputs. Populating your saved credentials.',
-      'Analyzing form structure. Entering your details now.',
-      'Autofilling form fields with your learned details.',
+      'Ich fülle das Formular aus.',
+      'Ich trage deine gespeicherten Daten ein.',
+      'Ich prüfe das Formular und trage deine Daten ein.',
+      'Ich fülle die Felder aus.',
     ];
     return _pick(options);
   }
 
   String getFormFillCompletion([int fieldCount = 0]) {
-    final countText = fieldCount > 0 ? '$fieldCount fields' : 'the fields';
+    final countText = fieldCount > 0 ? '$fieldCount Felder' : 'die Felder';
     final options = [
-      'I have populated $countText with your profile information. Please verify before submitting.',
-      'Form autofill complete for $countText. Please review before hitting submit.',
-      'All set. I entered your details into $countText. Kindly double-check before submitting.',
+      'Ich habe $countText ausgefüllt. Bitte prüfe alles vor dem Absenden.',
+      '$countText ausgefüllt. Bitte vor dem Senden prüfen.',
+      'Fertig, ich habe $countText ausgefüllt. Bitte kontrolliere sie.',
     ];
     return _pick(options);
   }
@@ -581,10 +581,10 @@ class PersonalityService extends ChangeNotifier {
 
   String getCreatorAnswer() {
     final options = [
-      'I was designed, engineered, and built by Abuzar. He developed my architecture, neural voice intelligence, and autonomous device controls.',
-      'Abuzar is my creator and builder, sir. He crafted me from the ground up to operate as an autonomous on-device AI companion.',
-      'I was created and built by Abuzar. Everything from my voice perception to my automation capabilities stems directly from his engineering.',
-      'Abuzar built me to operate as his intelligent, autonomous AI companion.',
+      'Abuzar hat mich entworfen und gebaut.',
+      'Abuzar ist mein Entwickler.',
+      'Ich wurde von Abuzar erschaffen.',
+      'Abuzar hat mich als KI-Begleitung gebaut.',
     ];
     return _pick(options);
   }
@@ -626,24 +626,24 @@ class PersonalityService extends ChangeNotifier {
     final hour = now.hour;
     final String timeGreeting;
     if (hour >= 5 && hour < 12) {
-      timeGreeting = 'Good morning';
+      timeGreeting = 'Guten Morgen';
     } else if (hour >= 12 && hour < 17) {
-      timeGreeting = 'Good afternoon';
+      timeGreeting = 'Guten Tag';
     } else if (hour >= 17 && hour < 22) {
-      timeGreeting = 'Good evening';
+      timeGreeting = 'Guten Abend';
     } else {
-      timeGreeting = 'Hello';
+      timeGreeting = 'Hallo';
     }
 
     final operatorName = getOperatorName();
-    final salutation = operatorName.isNotEmpty ? '$timeGreeting $operatorName' : '$timeGreeting, sir';
+    final salutation = operatorName.isNotEmpty ? '$timeGreeting $operatorName' : timeGreeting;
 
     final dayName = DateFormat('EEEE').format(now);
     final dateStr = DateFormat('MMMM d').format(now);
-    final timeStr = DateFormat('h:mm a').format(now);
+    final timeStr = DateFormat('HH:mm').format(now);
 
     final parts = <String>[];
-    parts.add('$salutation. It is $timeStr on $dayName, $dateStr.');
+    parts.add('$timeGreeting. Es ist $timeStr Uhr.');
 
     // 1. Calendar / Meetings check
     try {
@@ -656,17 +656,17 @@ class PersonalityService extends ChangeNotifier {
 
       if (meetings.isNotEmpty) {
         final topMeeting = meetings.first;
-        final mTime = DateFormat('h:mm a').format(topMeeting.dateTime);
+        final mTime = DateFormat('HH:mm').format(topMeeting.dateTime);
         final title = topMeeting.title.trim();
         if (meetings.length == 1) {
-          parts.add('Today is your meeting with $title at $mTime.');
+          parts.add('Heute hast du einen Termin: $title um $mTime Uhr.');
         } else {
-          parts.add('You have ${meetings.length} meetings scheduled today, starting with $title at $mTime.');
+          parts.add('Du hast heute ${meetings.length} Termine, zuerst $title um $mTime Uhr.');
         }
       } else if (calendarItems.isNotEmpty) {
         final topEvent = calendarItems.first;
-        final eTime = DateFormat('h:mm a').format(topEvent.dateTime);
-        parts.add('You have an upcoming event scheduled today: "${topEvent.title}" at $eTime.');
+        final eTime = DateFormat('HH:mm').format(topEvent.dateTime);
+        parts.add('Heute steht noch „${topEvent.title}“ um $eTime Uhr an.');
       }
     } catch (_) {}
 
@@ -677,20 +677,20 @@ class PersonalityService extends ChangeNotifier {
 
       if (pendingTodos.isNotEmpty) {
         final count = pendingTodos.length;
-        final topTasks = pendingTodos.take(2).map((t) => t.title).join(' and ');
+        final topTasks = pendingTodos.take(2).map((t) => t.title).join(' und ');
         if (count == 1) {
-          parts.add('There is one task left in your to-do list: $topTasks.');
+          parts.add('Eine Aufgabe ist noch offen: $topTasks.');
         } else {
-          parts.add('There are $count tasks left in your to-do list, including $topTasks.');
+          parts.add('Noch $count Aufgaben sind offen, darunter $topTasks.');
         }
-        parts.add('Would you like me to help with any of these, or anything else?');
+        parts.add('Kann ich dabei helfen?');
       } else if (parts.length > 1) {
-        parts.add('All other systems are nominal. How may I assist you?');
+        parts.add('Wie kann ich dir helfen?');
       } else {
-        parts.add('All systems are operational and your agenda is completely clear. How may I be of service?');
+        parts.add('Dein Kalender ist frei. Wie kann ich helfen?');
       }
     } catch (_) {
-      parts.add('All systems are operational and ready. How may I assist you?');
+      parts.add('Ich bin bereit. Wie kann ich helfen?');
     }
 
     return parts.join(' ');
