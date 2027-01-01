@@ -21,12 +21,32 @@ class InboxNotificationListenerService : NotificationListenerService() {
 
         private const val MAX_SAVED = 40
 
+        val capturedWhatsApp = CopyOnWriteArrayList<Map<String, Any>>()
+        fun getRecentWhatsApp(): List<Map<String, Any>> = capturedWhatsApp.toList()
+
         fun getRecentEmails(): List<Map<String, Any>> = capturedEmailNotifications.toList()
         fun getRecentSms(): List<Map<String, Any>> = capturedSmsNotifications.toList()
     }
 
+    private var tts: android.speech.tts.TextToSpeech? = null
+    private var ttsReady = false
+    private var lastAnnounced = ""
+
+    private fun announce(app: String, sender: String) {
+        val audio = getSystemService(AUDIO_SERVICE) as android.media.AudioManager
+        if (audio.ringerMode != android.media.AudioManager.RINGER_MODE_NORMAL) return
+        if (!ttsReady) return
+        tts?.speak("Neue $app-Nachricht von $sender", android.speech.tts.TextToSpeech.QUEUE_ADD, null, "wa")
+    }
+
     override fun onListenerConnected() {
         super.onListenerConnected()
+        tts = android.speech.tts.TextToSpeech(applicationContext) { status ->
+            if (status == android.speech.tts.TextToSpeech.SUCCESS) {
+                tts?.language = java.util.Locale.GERMANY
+                ttsReady = true
+            }
+        }
         isConnected = true
         try {
             val active = activeNotifications
@@ -40,6 +60,9 @@ class InboxNotificationListenerService : NotificationListenerService() {
 
     override fun onListenerDisconnected() {
         super.onListenerDisconnected()
+        tts?.shutdown()
+        tts = null
+        ttsReady = false
         isConnected = false
     }
 
@@ -69,6 +92,28 @@ class InboxNotificationListenerService : NotificationListenerService() {
             "timestamp" to postTime,
             "id" to sbn.id.toString()
         )
+
+        val app = when (pkg) {
+            "com.whatsapp", "com.whatsapp.w4b" -> "WhatsApp"
+            "org.telegram.messenger", "org.telegram.messenger.web" -> "Telegram"
+            "com.instagram.android" -> "Instagram"
+            else -> null
+        }
+        if (app != null) {
+            val flags = sbn.notification.flags
+            if (flags and (Notification.FLAG_GROUP_SUMMARY or Notification.FLAG_ONGOING_EVENT) != 0) return
+            val key = "$app|$title|$text"
+            val known = capturedWhatsApp.any { it["app"] == app && it["title"] == title && it["text"] == text }
+            capturedWhatsApp.removeIf { it["app"] == app && it["title"] == title && it["text"] == text }
+            capturedWhatsApp.add(0, item + ("app" to app))
+            if (capturedWhatsApp.size > MAX_SAVED) capturedWhatsApp.removeAt(capturedWhatsApp.size - 1)
+            val fresh = System.currentTimeMillis() - postTime < 10000
+            if (fresh && !known && key != lastAnnounced && title != app) {
+                lastAnnounced = key
+                announce(app, title)
+            }
+            return
+        }
 
         val isEmail = pkg.contains("mail", ignoreCase = true) ||
                 pkg.contains("outlook", ignoreCase = true) ||
