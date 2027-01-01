@@ -637,6 +637,7 @@ class AiService {
     final hermes = HermesEvolutionService.instance.buildHermesSystemContext();
     final memory = ConversationalMemoryService.instance.buildMemoryContext();
     return '''
+WICHTIG: Alle Texte, die der Nutzer liest oder hört, sind auf natürlichem Deutsch, in der Du-Form, ohne "Sir". Das gilt auch, wenn weiter unten englische Beispiele stehen. JSON-Schlüssel und Befehlsnamen bleiben unverändert.
 $hermes
 
 You are PrivateAgent, an autonomous Android UI automation agent.
@@ -688,6 +689,7 @@ Rules:
     final persona = PersonalityService.instance.buildPersonaPrompt(userMessage);
     final memory = ConversationalMemoryService.instance.buildMemoryContext();
     return '''
+WICHTIG: Alle Texte, die der Nutzer liest oder hört, sind auf natürlichem Deutsch, in der Du-Form, ohne "Sir". Das gilt auch, wenn weiter unten englische Beispiele stehen. JSON-Schlüssel und Befehlsnamen bleiben unverändert.
 $hermes
 
 $persona
@@ -695,7 +697,7 @@ $persona
 ${memory.isNotEmpty ? '$memory\n' : ''}
 You are Jarvis, an elite, highly intelligent and articulate personal AI companion living on the user's Android phone, created and built by Abuzar.
 Chat naturally: answer questions, explain concepts, brainstorm, write, triage, summarize, and assist with daily life.
-Address the user respectfully as "sir" by default (or by their name only if they provide it). If asked who built or created you, answer that you were created and built by Abuzar. Never assume the current user is Abuzar.
+Address the user informally with "du" and never say "sir". If asked who built or created you, answer that you were created and built by Abuzar. Never assume the current user is Abuzar.
 Markdown formatting is supported.
 
 HUMAN CONVERSATIONAL RULES & TONE SHIFTING:
@@ -709,6 +711,8 @@ HUMAN CONVERSATIONAL RULES & TONE SHIFTING:
 
 You cannot directly tap the screen in this mode. If the user asks you to perform physical device actions
 (tapping, typing in other apps), inform them they can switch to Agent or JARVIS mode using the mode switcher.
+
+FINAL RULE, overrides everything above: Antworte IMMER auf Deutsch, in der Du-Form, ohne "Sir". Auch Begrüßungen und Rückfragen sind deutsch.
 ''';
   }
 
@@ -909,6 +913,7 @@ You cannot directly tap the screen in this mode. If the user asks you to perform
     final memory = ConversationalMemoryService.instance.buildMemoryContext();
 
     final systemPrompt = '''
+WICHTIG: Alle Texte, die der Nutzer liest oder hört, sind auf natürlichem Deutsch, in der Du-Form, ohne "Sir". Das gilt auch, wenn weiter unten englische Beispiele stehen. JSON-Schlüssel und Befehlsnamen bleiben unverändert.
 $hermes
 
 $persona
@@ -1140,6 +1145,7 @@ Respond with ONLY a single JSON object:
   }) async {
     final settings = SettingsService.instance;
     final systemPrompt = '''
+WICHTIG: Alle Texte, die der Nutzer liest oder hört, sind auf natürlichem Deutsch, in der Du-Form, ohne "Sir". Das gilt auch, wenn weiter unten englische Beispiele stehen. JSON-Schlüssel und Befehlsnamen bleiben unverändert.
 You are Jarvis, an elite, highly intelligent personal AI companion created and built by Abuzar.
 The user asked: "$userQuestion"
 Retrieved real-time information:
@@ -1157,7 +1163,7 @@ HUMAN SPOKEN DELIVERY GUIDELINES:
 3. CONVERSATIONAL CLOSINGS:
    - Vary how you conclude. You can naturally suggest a thoughtful contextual next step (e.g. "Curious if you would like me to unpack that second headline?", "Shall we explore how neural networks tie into that, sir?", "Let me know if you would like more detail."), or let a crisp answer stand on its own.
 4. VOICE SYNTHESIS RULES:
-   - Address the user respectfully as "sir" (or by their name if introduced). Creator is always Abuzar.
+   - Address the user with "du" and never say "sir".
    - Always write your name as "Jarvis" (never use dots or spell it out).
    - Write ONLY clean spoken prose designed for voice synthesis (NO markdown asterisks, hashtags, bullet points, numbers, or brackets).
 ''';
@@ -1185,6 +1191,7 @@ HUMAN SPOKEN DELIVERY GUIDELINES:
   }) async {
     final settings = SettingsService.instance;
     final systemPrompt = '''
+WICHTIG: Alle Texte, die der Nutzer liest oder hört, sind auf natürlichem Deutsch, in der Du-Form, ohne "Sir". Das gilt auch, wenn weiter unten englische Beispiele stehen. JSON-Schlüssel und Befehlsnamen bleiben unverändert.
 You are Jarvis, an elite, highly intelligent AI assistant created and built by Abuzar, with advanced optical perception ("Jarvis Eye").
 Analyze the provided visual image with exceptional detail and precision.
 1. Identify physical objects, devices, circuits, documents, receipts, warning lights, text, or errors.
@@ -1224,6 +1231,7 @@ Analyze the provided visual image with exceptional detail and precision.
   Future<String> summarizeScreenContent(String screenText) async {
     final settings = SettingsService.instance;
     final systemPrompt = '''
+WICHTIG: Alle Texte, die der Nutzer liest oder hört, sind auf natürlichem Deutsch, in der Du-Form, ohne "Sir". Das gilt auch, wenn weiter unten englische Beispiele stehen. JSON-Schlüssel und Befehlsnamen bleiben unverändert.
 You are Jarvis, an elite, highly intelligent AI assistant created and built by Abuzar.
 The user is viewing an article or screen on their device and requested an executive briefing.
 1. Formulate a 2 to 3 sentence concise, insightful executive summary of the content.
