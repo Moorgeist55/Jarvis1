@@ -852,6 +852,20 @@ class JarvisService extends ChangeNotifier {
   }
 
   Future<void> processCommand(String command) async {
+    final whatsApp = RegExp(r'^(?:habe ich (?:neue )?|lies (?:mir )?(?:meine )?)(whats ?app|telegram|instagram)(?:[ -]?nachrichten)?(?: vor)?[.!?]*$', caseSensitive: false);
+    final messenger = whatsApp.firstMatch(command.trim());
+    if (messenger != null) {
+      final name = messenger.group(1)!.toLowerCase();
+      final app = name.startsWith('tele') ? 'Telegram' : name.startsWith('insta') ? 'Instagram' : 'WhatsApp';
+      _lastUserSpeech = command.trim();
+      final reply = await InboxService.instance.getMessengerSummary(app);
+      _lastJarvisSpeech = reply;
+      _phase = JarvisPhase.speaking;
+      notifyListeners();
+      await _voice.speak(reply);
+      return;
+    }
+
     _wakeUp();
 
     final trimmed = germanToCommand(command.trim());
