@@ -31,6 +31,15 @@ class InboxNotificationListenerService : NotificationListenerService() {
     private var tts: android.speech.tts.TextToSpeech? = null
     private var ttsReady = false
     private var lastAnnounced = ""
+    private var lastCaller = ""
+    private var lastCallTime = 0L
+
+    private fun say(sentence: String) {
+        val audio = getSystemService(AUDIO_SERVICE) as android.media.AudioManager
+        if (audio.ringerMode != android.media.AudioManager.RINGER_MODE_NORMAL) return
+        if (!ttsReady) return
+        tts?.speak(sentence, android.speech.tts.TextToSpeech.QUEUE_ADD, null, "call")
+    }
 
     private fun announce(app: String, sender: String) {
         val audio = getSystemService(AUDIO_SERVICE) as android.media.AudioManager
@@ -83,6 +92,19 @@ class InboxNotificationListenerService : NotificationListenerService() {
         val postTime = sbn.postTime
 
         if (title.isBlank() && text.isBlank()) return
+
+        // Eingehender Anruf (Telefon, WhatsApp, Telegram ...)
+        val note = sbn.notification
+        if (note.category == Notification.CATEGORY_CALL) {
+            val incoming = note.fullScreenIntent != null || extras.getInt("android.callType", 0) == 1
+            val now = System.currentTimeMillis()
+            if (incoming && title.isNotBlank() && (title != lastCaller || now - lastCallTime > 30000)) {
+                lastCaller = title
+                lastCallTime = now
+                say("Anruf von $title")
+            }
+            return
+        }
 
         val item = mapOf(
             "package" to pkg,
