@@ -534,7 +534,7 @@ class JarvisService extends ChangeNotifier {
   static bool isAffirmativeResponse(String input) {
     final lower = input.trim().toLowerCase();
     final patterns = [
-      r'\b(yes|yeah|yep|yup|sure|please|do\s+it|turn\s+it\s+on|turn\s+on|engage|activate|ok|okay|go\s+ahead|proceed|definitely|affirmative|sounds\s+good|why\s+not|let\x27s\s+do\s+it)\b',
+      r'\b(yes|yeah|yep|yup|sure|please|do\s+it|turn\s+it\s+on|turn\s+on|engage|activate|ok|okay|go\s+ahead|proceed|definitely|affirmative|sounds\s+good|ja|klar|gerne|bitte|mach\s+das|why\s+not|let\x27s\s+do\s+it)\b',
     ];
     for (final pattern in patterns) {
       if (RegExp(pattern, caseSensitive: false).hasMatch(lower)) return true;
@@ -546,7 +546,7 @@ class JarvisService extends ChangeNotifier {
   static bool isNegativeResponse(String input) {
     final lower = input.trim().toLowerCase();
     final patterns = [
-      r'\b(no|nope|nah|not\s+now|never\s+mind|nevermind|don\x27t|cancel|later|dismiss|leave\s+it|negative|stop|skip)\b',
+      r'\b(no|nope|nah|not\s+now|never\s+mind|nevermind|nein|nicht|abbrechen|lass\s+es|don\x27t|cancel|later|dismiss|leave\s+it|negative|stop|skip)\b',
     ];
     for (final pattern in patterns) {
       if (RegExp(pattern, caseSensitive: false).hasMatch(lower)) return true;
@@ -813,13 +813,51 @@ class JarvisService extends ChangeNotifier {
   }
 
   /// Processes a voice command through JARVIS intelligence.
+  /// Übersetzt deutsche Sprachbefehle in die vorhandenen englischen Befehle.
+  /// Passt nichts, bleibt der Text unverändert.
+  static String germanToCommand(String input) {
+    final text = input.replaceAll(RegExp(r'[.!?]+$'), '').trim();
+    const rules = <String, String>{
+      r'(stopp?|halt stopp)': 'stop',
+      r'(abbrechen|brich ab|aufgabe abbrechen)': 'cancel',
+      r'(danke|dankeschön|nein danke|das war.?s|gute nacht|schlaf jetzt)': 'thanks',
+      r'(mach |schalte )?(die )?taschenlampe (an|ein)(schalten|machen)?': 'turn on flashlight',
+      r'(mach |schalte )?(die )?taschenlampe aus(schalten|machen)?': 'turn off flashlight',
+      r'(wie spät ist es|wie viel uhr ist es|uhrzeit)': 'what time is it',
+      r'(welches datum ist heute|welcher tag ist heute|datum)': 'what is the date',
+      r'(wie voll ist (der|mein) akku|akkustand|akku)': 'battery status',
+      r'(mach )?(es )?lauter|lautstärke (hoch|rauf|erhöhen)': 'volume up',
+      r'(mach )?(es )?leiser|lautstärke (runter|verringern)': 'volume down',
+      r'(habe ich (neue )?(nachrichten|sms)|lies (mir )?(meine )?(nachrichten|sms)( vor)?)': 'read my sms',
+      r'(habe ich (neue )?e.?mails|(prüfe|lies) (meine )?e.?mails( vor)?)': 'check my email inbox',
+      r'(was siehst du|was ist das|schau dir das an)': 'what do you see',
+    };
+    for (final rule in rules.entries) {
+      if (RegExp('^(?:${rule.key})\$', caseSensitive: false).hasMatch(text)) {
+        return rule.value;
+      }
+    }
+    final withArgument = <RegExp, String>{
+      RegExp(r'^(?:öffne|starte) (.+)$', caseSensitive: false): 'open',
+      RegExp(r'^(?:ruf|rufe) (.+) an$', caseSensitive: false): 'call',
+      RegExp(r'^erinnere mich (?:daran,? |an )(.+)$', caseSensitive: false): 'remind me to',
+      RegExp(r'^(?:notiere|notiz) (.+)$', caseSensitive: false): 'take a note',
+      RegExp(r'^füge (.+) (?:zu meinen aufgaben|zur aufgabenliste) hinzu$', caseSensitive: false): 'add task',
+    };
+    for (final rule in withArgument.entries) {
+      final match = rule.key.firstMatch(text);
+      if (match != null) return '${rule.value} ${match.group(1)}';
+    }
+    return input;
+  }
+
   Future<void> processCommand(String command) async {
     _wakeUp();
 
-    final trimmed = command.trim();
+    final trimmed = germanToCommand(command.trim());
     if (trimmed.isEmpty) return;
 
-    _lastUserSpeech = trimmed;
+    _lastUserSpeech = command.trim();
     _phase = JarvisPhase.thinking;
     _statusMessage = 'COMPUTING // ANALYZING COMMAND';
     notifyListeners();
