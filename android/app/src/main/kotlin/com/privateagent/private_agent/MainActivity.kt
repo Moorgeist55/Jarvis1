@@ -778,6 +778,10 @@ class MainActivity : FlutterActivity() {
                         result.success(InboxNotificationListenerService.getRecentEmails())
                     }
 
+                    "getWhatsAppNotifications" -> {
+                        result.success(InboxNotificationListenerService.getRecentWhatsApp())
+                    }
+
                     "isNotificationListenerEnabled" -> {
                         val flat = Settings.Secure.getString(contentResolver, "enabled_notification_listeners")
                         val enabled = flat != null && flat.contains(packageName)
