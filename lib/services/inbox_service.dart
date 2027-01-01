@@ -122,15 +122,15 @@ class InboxService {
   Future<String> getSmsSummary({int limit = 5}) async {
     final messages = await getSmsInbox(limit: limit);
     if (messages.isEmpty) {
-      return 'You have no recent SMS messages in your inbox, sir.';
+      return 'Du hast keine neuen SMS.';
     }
 
     final buffer = StringBuffer();
-    buffer.writeln('You have ${messages.length} recent text messages, sir.');
+    buffer.writeln('Deine letzten SMS, insgesamt ${messages.length}.');
     for (int i = 0; i < messages.take(3).length; i++) {
       final m = messages[i];
       final preview = m.body.length > 90 ? '${m.body.substring(0, 90)}...' : m.body;
-      buffer.writeln('${i + 1}: From ${m.sender}: "$preview"');
+      buffer.writeln('${i + 1}: Von ${m.sender}: "$preview"');
     }
     return buffer.toString().trim();
   }
@@ -139,7 +139,7 @@ class InboxService {
   Future<String> getEmailSummary({int limit = 5}) async {
     final emails = await getEmailInbox(limit: limit);
     if (emails.isEmpty) {
-      return 'No active email alerts in your inbox notification stream, sir. All clear.';
+      return 'Du hast keine neuen E-Mail-Benachrichtigungen.';
     }
 
     final top = emails.first;
@@ -147,7 +147,7 @@ class InboxService {
       'From: ${top.senderOrTitle}\n${top.bodyOrSnippet}',
     );
 
-    return 'You have ${emails.length} new email notifications, sir. Most recent from ${top.senderOrTitle}: "${top.bodyOrSnippet}". Triage priority is ${triage.priority.name}.';
+    return 'Neue E-Mail-Benachrichtigungen: ${emails.length}. Die neueste ist von ${top.senderOrTitle}: „${top.bodyOrSnippet}“.';
   }
 
   /// Checks if Notification Listener Service is authorized.
