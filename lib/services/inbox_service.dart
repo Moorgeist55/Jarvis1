@@ -135,6 +135,19 @@ class InboxService {
     return buffer.toString().trim();
   }
 
+  /// Liest die letzten WhatsApp-Benachrichtigungen vor.
+  Future<String> getMessengerSummary(String app) async {
+    List<Map<dynamic, dynamic>>? list;
+    try {
+      list = await _channel.invokeListMethod<Map<dynamic, dynamic>>('getWhatsAppNotifications');
+    } catch (_) {}
+    final own = (list ?? const []).where((m) => m['app'] == app).toList();
+    if (own.isEmpty) {
+      return 'Ich habe keine neuen $app-Nachrichten gesehen.';
+    }
+    return own.take(3).map((m) => 'Von ${m['title']}: ${m['text']}').join('. ');
+  }
+
   /// Generates a spoken executive summary of incoming emails.
   Future<String> getEmailSummary({int limit = 5}) async {
     final emails = await getEmailInbox(limit: limit);
