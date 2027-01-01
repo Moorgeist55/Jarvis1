@@ -53,7 +53,7 @@ class FloatingCopilotService extends ChangeNotifier {
       await FlutterOverlayWindow.showOverlay(
         enableDrag: true,
         overlayTitle: "J.A.R.V.I.S. Floating Co-Pilot",
-        overlayContent: "Universal Screen Assistant Active",
+        overlayContent: "Bildschirm-Assistentin aktiv",
         alignment: OverlayAlignment.centerRight,
         visibility: NotificationVisibility.visibilityPublic,
         positionGravity: PositionGravity.auto,
@@ -64,7 +64,7 @@ class FloatingCopilotService extends ChangeNotifier {
       _isActive = true;
       notifyListeners();
       unawaited(EdgeTtsService.instance.speak(
-        'Holographic floating co-pilot active, sir. Standing by over active displays.',
+        'Ich schwebe jetzt über deinen Apps.',
       ));
       return true;
     } catch (_) {
@@ -81,7 +81,7 @@ class FloatingCopilotService extends ChangeNotifier {
     } catch (_) {}
     _isActive = false;
     notifyListeners();
-    unawaited(EdgeTtsService.instance.speak('Floating co-pilot dismissed, sir.'));
+    unawaited(EdgeTtsService.instance.speak('Die schwebende Assistentin ist ausgeblendet.'));
   }
 
   /// Performs deep contextual triage of whatever is currently on the screen.
@@ -96,6 +96,7 @@ class FloatingCopilotService extends ChangeNotifier {
 
       final prompt = '''
 You are the Holographic Floating Co-Pilot module of J.A.R.V.I.S.
+Write summary, quickReplies, warningOrScamAlert and bestPriceOrDeal in natural German (Du-Form). Keep JSON keys and category values in English.
 Analyze the following on-screen content captured from the active Android foreground app.
 
 On-Screen Text Dump:
@@ -113,7 +114,7 @@ Format response as JSON:
   "appName": "WhatsApp / Chrome / Amazon / Unknown",
   "category": "chat",
   "summary": "...",
-  "quickReplies": ["Sure, see you at 5!", "Can we reschedule?", "On my way!"],
+  "quickReplies": ["Klar, bis 5!", "Können wir verschieben?", "Bin unterwegs!"],
   "warningOrScamAlert": null,
   "bestPriceOrDeal": null
 }
@@ -125,7 +126,7 @@ Format response as JSON:
       _lastAnalysis = ScreenContextAnalysis(
         appName: (json['appName'] ?? 'Active Application').toString(),
         category: (json['category'] ?? 'general').toString(),
-        summary: (json['summary'] ?? 'Screen context triaged successfully.').toString(),
+        summary: (json['summary'] ?? 'Ich habe den Bildschirm geprüft.').toString(),
         quickReplies: (json['quickReplies'] as List?)?.map((e) => e.toString()).toList() ?? [],
         warningOrScamAlert: json['warningOrScamAlert']?.toString(),
         bestPriceOrDeal: json['bestPriceOrDeal']?.toString(),
@@ -136,8 +137,8 @@ Format response as JSON:
       _lastAnalysis = ScreenContextAnalysis(
         appName: 'Android System',
         category: 'general',
-        summary: 'Active screen inspected. System running smoothly.',
-        quickReplies: ['Proceed', 'Dismiss', 'Details'],
+        summary: 'Ich habe den Bildschirm geprüft.',
+        quickReplies: ['Weiter', 'Schließen', 'Details'],
       );
       return _lastAnalysis!;
     } finally {
