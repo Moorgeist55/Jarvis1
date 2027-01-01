@@ -117,37 +117,37 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
           _sectionTitle('Self-Evolving Workflows (Hermes Engine)'),
           _workflowsCard(theme),
           const SizedBox(height: 20),
-          _sectionTitle('🛡️ Sentry Mode (Tactical Anti-Theft Watchdog)'),
+          _sectionTitle('🛡️ WACHMODUS (DIEBSTAHLSCHUTZ)'),
           _sentryCard(theme),
           const SizedBox(height: 20),
-          _sectionTitle('⚡ Floating Arc-Reactor HUD (System-Wide Hologram)'),
+          _sectionTitle('⚡ SCHWEBENDE ANZEIGE (ÜBER ALLEN APPS)'),
           _arcReactorHudCard(theme),
           const SizedBox(height: 20),
-          _sectionTitle('📁 Direct Storage & System Telemetry (No UI Taps)'),
+          _sectionTitle('📁 SPEICHER & SYSTEMDATEN (OHNE TIPPEN)'),
           _directToolsCard(theme),
           const SizedBox(height: 20),
-          _sectionTitle('👁️ "Jarvis Eye" — Multimodal Camera Perception'),
+          _sectionTitle('👁️ „JARVIS-AUGE“ — KAMERA-ERKENNUNG'),
           _jarvisEyeCard(theme),
           const SizedBox(height: 20),
-          _sectionTitle('🚀 Stark Superpowers & Cyber Suite'),
+          _sectionTitle('🚀 SPEZIALFUNKTIONEN'),
           _starkSuperpowersCard(theme),
           const SizedBox(height: 20),
-          _sectionTitle('🪄 Autonomous "Macro Recorder" (Hermes Skills)'),
+          _sectionTitle('🪄 MAKRO-REKORDER'),
           _macroRecorderCard(theme),
           const SizedBox(height: 20),
-          _sectionTitle('🏠 Smart Home & IoT Automation (Home Assistant)'),
+          _sectionTitle('🏠 SMART HOME (HOME ASSISTANT)'),
           _smartHomeCard(theme),
           const SizedBox(height: 20),
-          _sectionTitle('🗺️ Proactive Commute & Real-Time Traffic Warnings'),
+          _sectionTitle('🗺️ VERKEHRSWARNUNGEN FÜR DEINEN ARBEITSWEG'),
           _commuteCard(theme),
           const SizedBox(height: 20),
-          _sectionTitle('🗣️ Proactive Autonomous Voice & Scheduled Nudges'),
+          _sectionTitle('🗣️ AUTOMATISCHE ANSAGEN & ERINNERUNGEN'),
           _proactiveVoiceCard(theme),
           const SizedBox(height: 20),
-          _sectionTitle('Memory & Privacy Governance'),
+          _sectionTitle('GEDÄCHTNIS & DATENSCHUTZ'),
           _privacyCard(theme),
           const SizedBox(height: 20),
-          _sectionTitle('Hermes Self-Evolving Context (SOUL, USER, AGENT)'),
+          _sectionTitle('LERNDATEIEN (SOUL, USER, AGENT)'),
           _hermesEvolutionCard(theme),
         ],
       ),
@@ -785,7 +785,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                       Text(
                         isArmed
                             ? 'ARMED // Monitoring accelerometer & perimeter'
-                            : 'STANDBY // Motion sensors disarmed',
+                            : 'BEREIT // Bewegungssensoren aus',
                         style: TextStyle(
                           fontSize: 11,
                           fontWeight: FontWeight.w600,
@@ -811,7 +811,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
             ),
             const SizedBox(height: 12),
             Text(
-              'Armed watchdog detects unauthorized handling, speaks an imposing security warning, captures a silent front-camera snapshot, and immediately transmits the photo to your paired Telegram terminal.',
+              'Erkennt, wenn jemand dein Handy bewegt, spricht eine Warnung, macht ein Foto mit der Frontkamera und schickt es an dein gekoppeltes Telegram.',
               style: theme.textTheme.bodySmall?.copyWith(
                 color: theme.colorScheme.onSurfaceVariant,
                 height: 1.4,
@@ -843,7 +843,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                     child: Text(
                       hasTelegram
                           ? 'Telegram Uplink: Connected (Chat ID: $ownerChat)'
-                          : 'Telegram Uplink: Not paired. Configure in Settings for photo dispatch.',
+                          : 'Telegram nicht gekoppelt. Richte es in den Einstellungen ein, um Fotos zu erhalten.',
                       style: TextStyle(
                         fontSize: 11,
                         color: hasTelegram ? Colors.greenAccent : Colors.amber,
@@ -959,7 +959,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
             ),
             const SizedBox(height: 12),
             Text(
-              'Floats over any browser or app. Glows Cyan on standby, turns Emerald Green when listening to your voice, and transitions to Solar Gold when computing or speaking.\n\nTap "Summarize Screen" from any webpage or article to receive an articulate executive briefing spoken aloud by J.A.R.V.I.S.',
+              'Schwebt über jeder App. Türkis: bereit, grün: hört zu, gold: denkt oder spricht.\n\nTippe auf „Bildschirm zusammenfassen“, um dir eine Webseite vorlesen zu lassen.',
               style: theme.textTheme.bodySmall?.copyWith(
                 color: theme.colorScheme.onSurfaceVariant,
                 height: 1.4,
@@ -1005,13 +1005,13 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'Direct Hardware & Storage Tools',
+                        'Geräte- & Speicherfunktionen',
                         style: theme.textTheme.titleMedium?.copyWith(
                           fontWeight: FontWeight.bold,
                         ),
                       ),
                       const Text(
-                        'Zero UI Taps // Native System APIs',
+                        'Direkt über Android',
                         style: TextStyle(
                           fontSize: 11,
                           fontWeight: FontWeight.w600,
@@ -1025,7 +1025,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
             ),
             const SizedBox(height: 12),
             Text(
-              'J.A.R.V.I.S. no longer navigates phone settings or taps the screen for routine diagnostic tasks. Hardware specifications, top launcher applications, screen time statistics, and file system creation execute via direct Android APIs.',
+              'Gerätedaten, meistgenutzte Apps, Bildschirmzeit und Dateien werden direkt über Android abgerufen.',
               style: theme.textTheme.bodySmall?.copyWith(
                 color: theme.colorScheme.onSurfaceVariant,
                 height: 1.4,
@@ -1038,7 +1038,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
               children: [
                 OutlinedButton.icon(
                   icon: const Icon(Icons.memory, size: 14),
-                  label: const Text('Check Specs', style: TextStyle(fontSize: 11)),
+                  label: const Text('Gerätedaten', style: TextStyle(fontSize: 11)),
                   onPressed: () async {
                     final spoken = await SystemDiagnosticsService.instance.getDiagnosticsSpoken();
                     await VoiceService.instance.speak(spoken);
@@ -1051,7 +1051,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                 ),
                 OutlinedButton.icon(
                   icon: const Icon(Icons.apps, size: 14),
-                  label: const Text('Top Apps', style: TextStyle(fontSize: 11)),
+                  label: const Text('Top-Apps', style: TextStyle(fontSize: 11)),
                   onPressed: () async {
                     final spoken = await AppUsageService.instance.getInstalledAppsSpoken();
                     await VoiceService.instance.speak(spoken);
@@ -1064,7 +1064,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                 ),
                 OutlinedButton.icon(
                   icon: const Icon(Icons.pie_chart_outline, size: 14),
-                  label: const Text('Screen Time', style: TextStyle(fontSize: 11)),
+                  label: const Text('Bildschirmzeit', style: TextStyle(fontSize: 11)),
                   onPressed: () async {
                     final spoken = await AppUsageService.instance.getTopUsedAppsSpoken();
                     await VoiceService.instance.speak(spoken);
@@ -1077,7 +1077,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                 ),
                 OutlinedButton.icon(
                   icon: const Icon(Icons.note_add_outlined, size: 14),
-                  label: const Text('Write Song File', style: TextStyle(fontSize: 11)),
+                  label: const Text('Liedtext speichern', style: TextStyle(fontSize: 11)),
                   onPressed: () async {
                     const song = 'Electric Horizons by J.A.R.V.I.S.\nNeon pulses through the titanium frame...';
                     final res = await PhoneStorageService.instance.createFile(
@@ -1121,7 +1121,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                 style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
               ),
               subtitle: const Text(
-                'Real-time camera snapshot & optical analysis (inspects objects, documents, physical errors, receipts, circuit boards) with LLM visual synthesis',
+                'Macht ein Foto und lässt die KI Objekte, Dokumente, Fehler oder Belege erklären.',
                 style: TextStyle(fontSize: 12),
               ),
               value: _settings.jarvisEyeEnabled,
@@ -1143,7 +1143,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                     : const Icon(Icons.remove_red_eye_outlined, size: 18),
                 label: Text(vision.isInspecting
                     ? 'Scanning Optical Target...'
-                    : 'Test Jarvis Eye Snapshot'),
+                    : 'Kamera testen'),
                 onPressed: vision.isInspecting
                     ? null
                     : () async {
@@ -1237,7 +1237,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                 const Icon(Icons.shield_outlined, color: cyan, size: 22),
                 const SizedBox(width: 8),
                 Text(
-                  'Stark Tactical Superpowers Suite',
+                  'Spezialfunktionen',
                   style: theme.textTheme.titleMedium?.copyWith(
                     fontWeight: FontWeight.w700,
                   ),
@@ -1246,7 +1246,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
             ),
             const SizedBox(height: 6),
             Text(
-              'Zero-touch proximity gestures, Arc Reactor plug-in telemetry, live diplomatic voice translation, overhead airspace radar, and cyber defense network auditing.',
+              'Luftgesten, Ladeanzeige, Übersetzer, Flugradar und Netzwerkprüfung.',
               style: theme.textTheme.bodySmall?.copyWith(color: Colors.white70),
             ),
             const Divider(height: 24),
@@ -1270,7 +1270,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                     builder: (_) => const AirGesturesHudWidget(),
                   );
                 },
-                child: const Text('Air HUD'),
+                child: const Text('Anzeige'),
               ),
             ),
             const SizedBox(height: 8),
@@ -1294,7 +1294,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                     builder: (_) => const ArcReactorChargingDialog(),
                   );
                 },
-                child: const Text('Test HUD'),
+                child: const Text('Testen'),
               ),
             ),
             const SizedBox(height: 8),
@@ -1327,8 +1327,8 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
             ListTile(
               contentPadding: EdgeInsets.zero,
               leading: const Icon(Icons.lock_person_outlined, color: Colors.redAccent),
-              title: const Text('"Code Black" Deceptive Lockout'),
-              subtitle: const Text('Simulates catastrophic kernel panic. Unlock: 4 taps in top-right corner or voice override'),
+              title: const Text('„Code Black“ Tarnsperre'),
+              subtitle: const Text('Täuscht einen Systemabsturz vor. Entsperren: 4-mal oben rechts tippen oder per Sprache'),
               trailing: ElevatedButton(
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Colors.red.withValues(alpha: 0.18),
@@ -1341,7 +1341,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                     MaterialPageRoute(builder: (_) => const CodeBlackScreen()),
                   );
                 },
-                child: const Text('Arm Black'),
+                child: const Text('Sperren'),
               ),
             ),
             const SizedBox(height: 8),
@@ -1351,7 +1351,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
               contentPadding: EdgeInsets.zero,
               leading: const Icon(Icons.picture_in_picture_alt, color: Color(0xFFBA68C8)),
               title: const Text('Schwebende Assistentin'),
-              subtitle: const Text('Universal Arc Reactor bubble over other apps (WhatsApp, Chrome, Amazon)'),
+              subtitle: const Text('Schwebende Blase über anderen Apps (WhatsApp, Chrome, Amazon)'),
               trailing: ElevatedButton(
                 style: ElevatedButton.styleFrom(
                   backgroundColor: const Color(0xFFBA68C8).withValues(alpha: 0.15),
@@ -1369,7 +1369,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                     );
                   }
                 },
-                child: const Text('Launch'),
+                child: const Text('Starten'),
               ),
             ),
             const SizedBox(height: 8),
@@ -1379,7 +1379,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
               contentPadding: EdgeInsets.zero,
               leading: const Icon(Icons.radar, color: Color(0xFF00E676)),
               title: const Text('Flugradar'),
-              subtitle: const Text('"Jarvis, what\'s flying above me?" — Live ADS-B flights and ISS orbital passes'),
+              subtitle: const Text('„Jarvis, was fliegt über mir?“ — Flugzeuge und ISS in Echtzeit'),
               trailing: ElevatedButton(
                 style: ElevatedButton.styleFrom(
                   backgroundColor: const Color(0xFF00E676).withValues(alpha: 0.15),
@@ -1402,8 +1402,8 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
             ListTile(
               contentPadding: EdgeInsets.zero,
               leading: const Icon(Icons.document_scanner_outlined, color: Color(0xFFFFB300)),
-              title: const Text('Real-Time Optical HUD Solver'),
-              subtitle: const Text('Point camera at math equations, monitor stack traces, or split dinner bills'),
+              title: const Text('Kamera-Löser'),
+              subtitle: const Text('Halte die Kamera auf Gleichungen, Fehlermeldungen oder Rechnungen'),
               trailing: ElevatedButton(
                 style: ElevatedButton.styleFrom(
                   backgroundColor: const Color(0xFFFFB300).withValues(alpha: 0.15),
@@ -1417,7 +1417,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                     builder: (_) => const OpticalSolverDialog(),
                   );
                 },
-                child: const Text('Solve AR'),
+                child: const Text('Lösen'),
               ),
             ),
             const SizedBox(height: 8),
@@ -1427,7 +1427,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
               contentPadding: EdgeInsets.zero,
               leading: const Icon(Icons.security, color: cyan),
               title: const Text('Netzwerk- & WLAN-Prüfung'),
-              subtitle: const Text('Sweeps local subnet, parses ARP MAC addresses, probes RTSP IP cameras and SSH ports'),
+              subtitle: const Text('Durchsucht dein WLAN nach Geräten, Kameras und offenen Zugängen'),
               trailing: ElevatedButton(
                 style: ElevatedButton.styleFrom(
                   backgroundColor: cyan.withValues(alpha: 0.15),
@@ -1441,7 +1441,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                     builder: (_) => const NetworkAuditDialog(),
                   );
                 },
-                child: const Text('Audit LAN'),
+                child: const Text('Prüfen'),
               ),
             ),
           ],
@@ -1451,7 +1451,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
   }
 
   // ---------------------------------------------------------------------------
-  // 3c. Autonomous "Macro Recorder" (Hermes Skills) Card
+  // 3c. MAKRO-REKORDER Card
   // ---------------------------------------------------------------------------
   Widget _macroRecorderCard(ThemeData theme) {
     final recorder = MacroRecorderService.instance;
@@ -1469,7 +1469,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                 style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
               ),
               subtitle: const Text(
-                'Record user interaction sequences across other apps via accessibility events and codify them into named executable skills in AGENT.md',
+                'Nimmt deine Schritte in anderen Apps auf und speichert sie als benannten Ablauf',
                 style: TextStyle(fontSize: 12),
               ),
               value: _settings.macroRecorderEnabled,
@@ -1548,7 +1548,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                 width: double.infinity,
                 child: OutlinedButton.icon(
                   icon: const Icon(Icons.fiber_manual_record_outlined, size: 16),
-                  label: const Text('Start Recording Macro Demonstration'),
+                  label: const Text('Makro-Aufnahme starten'),
                   onPressed: () {
                     _showStartMacroDialog();
                   },
@@ -1559,7 +1559,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
             Row(
               children: [
                 const Text(
-                  'CODIFIED MACRO SKILLS',
+                  'GESPEICHERTE MAKROS',
                   style: TextStyle(
                     fontSize: 11,
                     fontWeight: FontWeight.w800,
@@ -1568,7 +1568,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                 ),
                 const Spacer(),
                 Text(
-                  '${recorder.recordedMacros.length} stored',
+                  '${recorder.recordedMacros.length} gespeichert',
                   style: theme.textTheme.bodySmall?.copyWith(fontSize: 11),
                 ),
               ],
@@ -1578,7 +1578,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
               Padding(
                 padding: const EdgeInsets.symmetric(vertical: 8),
                 child: Text(
-                  'No macros recorded yet. Tap "Start Recording" or say "Jarvis, record macro <name>" to demonstrate an autonomous skill.',
+                  'Noch keine Makros. Tippe auf „Aufnahme starten“.',
                   style: theme.textTheme.bodySmall?.copyWith(fontStyle: FontStyle.italic),
                 ),
               )
@@ -1701,7 +1701,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                 style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
               ),
               subtitle: const Text(
-                'Local network REST/webhook controls for Home Assistant (lights, switches, scenes) with voice triggers & Night/Cinema protocol integration',
+                'Steuert Licht, Schalter und Szenen über Home Assistant in deinem Netzwerk',
                 style: TextStyle(fontSize: 12),
               ),
               value: _settings.smartHomeEnabled,
@@ -1714,7 +1714,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
             TextFormField(
               initialValue: _settings.homeAssistantUrl,
               decoration: const InputDecoration(
-                labelText: 'Home Assistant Base URL',
+                labelText: 'Adresse von Home Assistant',
                 hintText: 'http://homeassistant.local:8123',
                 prefixIcon: Icon(Icons.link, size: 18),
                 border: OutlineInputBorder(),
@@ -1730,7 +1730,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
               initialValue: _settings.homeAssistantToken,
               obscureText: true,
               decoration: const InputDecoration(
-                labelText: 'Long-Lived Access Token (Bearer)',
+                labelText: 'Zugriffstoken (langlebig)',
                 hintText: 'eyJhbGciOi...',
                 prefixIcon: Icon(Icons.key_outlined, size: 18),
                 border: OutlineInputBorder(),
@@ -1745,7 +1745,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
             TextFormField(
               initialValue: _settings.smartHomeDefaultEntity,
               decoration: const InputDecoration(
-                labelText: 'Default Target Entity ID',
+                labelText: 'Standard-Geräte-ID',
                 hintText: 'light.living_room',
                 prefixIcon: Icon(Icons.lightbulb_outline, size: 18),
                 border: OutlineInputBorder(),
@@ -1851,7 +1851,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                 style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
               ),
               subtitle: const Text(
-                'Computes real-time drive times & rush-hour congestion linked with calendar meetings to warn you proactively when to depart',
+                'Berechnet Fahrzeiten zu deinen Terminen und sagt dir, wann du losfahren solltest',
                 style: TextStyle(fontSize: 12),
               ),
               value: _settings.proactiveCommuteEnabled,
@@ -1864,7 +1864,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
             TextFormField(
               initialValue: _settings.commuteHomeAddress,
               decoration: const InputDecoration(
-                labelText: 'Home / Origin Address',
+                labelText: 'Startadresse (Zuhause)',
                 hintText: 'e.g. 10 Downing Street or Downtown',
                 prefixIcon: Icon(Icons.home_outlined, size: 18),
                 border: OutlineInputBorder(),
@@ -1879,7 +1879,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
             TextFormField(
               initialValue: _settings.commuteWorkAddress,
               decoration: const InputDecoration(
-                labelText: 'Work / Standard Destination',
+                labelText: 'Arbeit / Standardziel',
                 hintText: 'e.g. Tech Park or Stark Tower',
                 prefixIcon: Icon(Icons.business_outlined, size: 18),
                 border: OutlineInputBorder(),
@@ -1903,7 +1903,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                     : const Icon(Icons.directions_car_outlined, size: 16),
                 label: Text(commute.isChecking
                     ? 'Calculating Live Route...'
-                    : 'Check Live Commute & Traffic'),
+                    : 'Verkehr jetzt prüfen'),
                 onPressed: commute.isChecking
                     ? null
                     : () async {
@@ -2029,7 +2029,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
               ),
               const Divider(height: 20),
               const Text(
-                'AUTONOMOUS TIME & SCHEDULE TRIGGERS',
+                'ZEITGESTEUERTE ANSAGEN',
                 style: TextStyle(
                   fontSize: 11,
                   fontWeight: FontWeight.w800,
@@ -2045,7 +2045,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                   style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w600),
                 ),
                 subtitle: const Text(
-                  '"It\'s night time, sir. Should I turn on the night mode?" (9:00 PM – 11:30 PM)',
+                  '„Es ist Nacht. Soll ich den Nachtmodus einschalten?“ (21:00 – 23:30)',
                   style: TextStyle(fontSize: 12),
                 ),
                 value: _settings.proactiveNightModePrompt,
@@ -2061,7 +2061,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                   style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w600),
                 ),
                 subtitle: const Text(
-                  'Asks to engage Study Protocol and silence distractions during afternoon focus sessions (2:00 PM – 4:30 PM)',
+                  'Fragt am Nachmittag, ob Ablenkungen stumm sein sollen (14:00 – 16:30)',
                   style: TextStyle(fontSize: 12),
                 ),
                 value: _settings.proactiveStudyPrompt,
@@ -2077,7 +2077,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                   style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w600),
                 ),
                 subtitle: const Text(
-                  'Warns 15–30m before scheduled calendar events with briefing & traffic check',
+                  'Erinnert 15–30 Min. vor Terminen mit Verkehrsprüfung',
                   style: TextStyle(fontSize: 12),
                 ),
                 value: _settings.proactiveMeetingReminders,
@@ -2093,7 +2093,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                   style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w600),
                 ),
                 subtitle: const Text(
-                  'Evening check-in on remaining high-priority agenda items (5:00 PM – 7:30 PM)',
+                  'Fragt abends nach offenen wichtigen Aufgaben (17:00 – 19:30)',
                   style: TextStyle(fontSize: 12),
                 ),
                 value: _settings.proactiveTaskReminderPrompt,
@@ -2109,7 +2109,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                   style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w600),
                 ),
                 subtitle: const Text(
-                  'Asks to deliver weather, calendar & top headlines upon waking (7:00 AM – 9:30 AM)',
+                  'Bietet morgens Wetter, Termine und Nachrichten an (7:00 – 9:30)',
                   style: TextStyle(fontSize: 12),
                 ),
                 value: _settings.proactiveMorningBriefingPrompt,
@@ -2125,7 +2125,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                   style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w600),
                 ),
                 subtitle: const Text(
-                  'Warns when battery drops below 20% and offers to engage Battery Saver protocol',
+                  'Warnt unter 20 % Akku und bietet den Sparmodus an',
                   style: TextStyle(fontSize: 12),
                 ),
                 value: _settings.proactiveBatteryAlert,
@@ -2234,7 +2234,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                 style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
               ),
               subtitle: const Text(
-                'Forces 100% on-device AI via Ollama (127.0.0.1:11434) & offline TTS — zero data sent outside your device',
+                'Nutzt nur die KI auf deinem Gerät (Ollama) und die Offline-Stimme. Keine Daten verlassen das Handy.',
                 style: TextStyle(fontSize: 12),
               ),
               value: _settings.localFirstPrivacyMode,
@@ -2280,7 +2280,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                 style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
               ),
               subtitle: const Text(
-                'Audit and grant permissions for SMS inbox, email stream, mic & screen automation',
+                'Rechte für SMS, E-Mail, Mikrofon und Bildschirmsteuerung prüfen',
                 style: TextStyle(fontSize: 12),
               ),
               trailing: const Icon(Icons.arrow_forward_ios_rounded, size: 14),
@@ -2455,7 +2455,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
       builder: (ctx) => AlertDialog(
         title: const Text('Alles löschen?'),
         content: const Text(
-          'This will permanently delete all cross-session dialogue history, learned preferences, and stored facts. This action cannot be undone.',
+          'Löscht Verlauf, Vorlieben und gemerkte Fakten dauerhaft.',
         ),
         actions: [
           TextButton(
@@ -2493,7 +2493,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
 
     final lastEvolved = _hermes.lastEvolvedAt != null
         ? 'Last evolved: ${_hermes.lastEvolvedAt!.toLocal().toString().split('.').first}'
-        : 'Default Hermes templates active';
+        : 'Standardvorlagen aktiv';
 
     return Card(
       child: Padding(
@@ -2535,7 +2535,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                       Row(
                         children: [
                           const Text(
-                            'Hermes Self-Evolution Engine',
+                            'Selbstlern-Funktion',
                             style: TextStyle(
                               fontSize: 14,
                               fontWeight: FontWeight.w700,
@@ -2553,7 +2553,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                               ),
                             ),
                             child: const Text(
-                              'ACTIVE',
+                              'AKTIV',
                               style: TextStyle(
                                 fontSize: 9,
                                 fontWeight: FontWeight.w700,
@@ -2566,7 +2566,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                       ),
                       const SizedBox(height: 2),
                       Text(
-                        'Tri-partite context files (SOUL, USER, AGENT) based on Nous Research Hermes.',
+                        'Drei Dateien, aus denen die KI Charakter, Nutzer und Abläufe lernt.',
                         style: theme.textTheme.bodySmall?.copyWith(
                           color: theme.colorScheme.onSurfaceVariant,
                           fontSize: 11.5,
@@ -2596,8 +2596,8 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
               badgeColor: const Color(0xFF00E5FF),
               icon: Icons.shield_outlined,
               description:
-                  'Defines agent persona, British poise, salutation ("sir"), behavioral guardrails, and ethics.',
-              metrics: '$soulLines lines • ${_hermes.soulMd.length} chars',
+                  'Charakter, Anrede, Regeln und Werte.',
+              metrics: '$soulLines Zeilen • ${_hermes.soulMd.length} Zeichen',
               content: _hermes.soulMd,
               onTap: () => _openMarkdownEditor(
                 fileName: 'SOUL.md',
@@ -2618,8 +2618,8 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
               badgeColor: const Color(0xFFFFB300),
               icon: Icons.person_outline_rounded,
               description:
-                  'Operator profile, cadence preferences, daily routines, and dynamically synthesized memory facts.',
-              metrics: '$userLines lines • ${_hermes.userMd.length} chars',
+                  'Dein Profil, Vorlieben, Gewohnheiten und gemerkte Fakten.',
+              metrics: '$userLines Zeilen • ${_hermes.userMd.length} Zeichen',
               content: _hermes.userMd,
               onTap: () => _openMarkdownEditor(
                 fileName: 'USER.md',
@@ -2640,8 +2640,8 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
               badgeColor: const Color(0xFF7C4DFF),
               icon: Icons.smart_toy_outlined,
               description:
-                  'Operational protocols (Study, Night, Work, Cinema), hardware actuators, and self-evolved skills.',
-              metrics: '$agentLines lines • ${_hermes.agentMd.length} chars',
+                  'Abläufe (Lernen, Nacht, Arbeit, Kino), Geräteaktionen und Gelerntes.',
+              metrics: '$agentLines Zeilen • ${_hermes.agentMd.length} Zeichen',
               content: _hermes.agentMd,
               onTap: () => _openMarkdownEditor(
                 fileName: 'AGENT.md',
@@ -2659,7 +2659,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
               width: double.infinity,
               child: FilledButton.icon(
                 icon: const Icon(Icons.auto_mode_rounded, size: 18),
-                label: const Text('Evolve Now (Synthesize Memories & Skills)'),
+                label: const Text('Jetzt lernen'),
                 onPressed: () async {
                   await _hermes.evolveContext();
                   if (mounted) {
@@ -2680,7 +2680,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
               width: double.infinity,
               child: OutlinedButton.icon(
                 icon: const Icon(Icons.restore_page_outlined, size: 18),
-                label: const Text('Reset All Context Files to Defaults'),
+                label: const Text('Alle Dateien zurücksetzen'),
                 onPressed: () => _confirmResetHermesAll(),
               ),
             ),
@@ -2833,7 +2833,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
               mainAxisAlignment: MainAxisAlignment.end,
               children: [
                 Text(
-                  'View & Edit Markdown',
+                  'Ansehen & bearbeiten',
                   style: TextStyle(
                     fontSize: 11.5,
                     fontWeight: FontWeight.w600,
@@ -3020,7 +3020,7 @@ class _HermesMarkdownEditorSheetState
               child: Row(
                 children: [
                   Text(
-                    '$lines lines • $chars chars',
+                    '$lines Zeilen • $chars Zeichen',
                     style: TextStyle(
                       fontSize: 11,
                       fontFamily: 'monospace',
