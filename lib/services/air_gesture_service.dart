@@ -64,12 +64,12 @@ class AirGestureService extends ChangeNotifier {
       final res = await _channel.invokeMethod<bool>('startAirGestures');
       _isEnabled = res ?? true;
       _statusMessage = _isEnabled
-          ? 'Optical proximity matrix active. Wave or hover hand to control.'
-          : 'Proximity sensor unavailable. Simulated gestures ready.';
+          ? 'Luftgesten aktiv. Wink oder halte die Hand darüber.'
+          : 'Kein Näherungssensor. Gesten werden simuliert.';
       notifyListeners();
       if (_voiceFeedback) {
         unawaited(EdgeTtsService.instance.speak(
-          'Zero-touch air gestures engaged, sir. Sensors monitoring overhead space.',
+          'Die Luftgesten sind an.',
         ));
       }
       return _isEnabled;
@@ -91,7 +91,7 @@ class AirGestureService extends ChangeNotifier {
     notifyListeners();
     if (_voiceFeedback) {
       unawaited(EdgeTtsService.instance.speak(
-        'Air gesture sensors disengaged, sir.',
+        'Die Luftgesten sind aus.',
       ));
     }
     return false;
