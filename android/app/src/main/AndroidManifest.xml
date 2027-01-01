@@ -142,6 +142,7 @@
 
          In particular, this is used by the Flutter engine in io.flutter.plugin.text.ProcessTextPlugin. -->
     <queries>
+        <intent><action android:name="android.intent.action.TTS_SERVICE" /></intent>
         <!-- Camera intent for Jarvis Eye optical scanner -->
         <intent>
             <action android:name="android.media.action.IMAGE_CAPTURE" />
