@@ -91,7 +91,7 @@ class ProactiveAgentService extends ChangeNotifier {
             description: commute.spokenSummary,
             actionGoal: 'Check traffic',
             spokenPrompt: commute.spokenSummary,
-            actionLabel: 'View Route',
+            actionLabel: 'Route zeigen',
             timestamp: now,
           );
           notifyListeners();
@@ -115,17 +115,17 @@ class ProactiveAgentService extends ChangeNotifier {
           final timeStr = DateFormat('h:mm a').format(meeting.dateTime);
           final hasLoc = meeting.location != null && meeting.location!.trim().isNotEmpty;
           final spoken = hasLoc
-              ? "Pardon the interruption, sir. You have an upcoming event, '${meeting.title}', at $timeStr located at ${meeting.location}. Would you like me to check traffic and route navigation?"
-              : "Pardon the interruption, sir. You have an upcoming event, '${meeting.title}', scheduled for $timeStr. Would you like me to prepare your briefing?";
+              ? "Du hast bald einen Termin: ${meeting.title} um $timeStr, Ort: ${meeting.location}. Soll ich den Verkehr prüfen?"
+              : "Du hast bald einen Termin: ${meeting.title} um $timeStr. Soll ich ihn vorbereiten?";
 
           final dedupId = 'meeting_${meeting.id}';
           _currentSuggestion = ProactiveSuggestion(
             id: dedupId,
-            title: 'Upcoming Meeting: ${meeting.title}',
-            description: 'Scheduled for $timeStr${hasLoc ? ' (${meeting.location})' : ''}, sir.',
+            title: 'Nächster Termin: ${meeting.title}',
+            description: 'Geplant um $timeStr${hasLoc ? ' (${meeting.location})' : ''}.',
             actionGoal: hasLoc ? 'Check traffic' : 'Show calendar',
             spokenPrompt: spoken,
-            actionLabel: 'Review',
+            actionLabel: 'Ansehen',
             timestamp: now,
           );
           notifyListeners();
@@ -144,11 +144,11 @@ class ProactiveAgentService extends ChangeNotifier {
           final dedupId = 'battery_${now.year}_${now.month}_${now.day}_${level <= 10 ? '10' : '20'}';
           _currentSuggestion = ProactiveSuggestion(
             id: dedupId,
-            title: 'Power Telemetry Critical ($level%)',
-            description: 'Power reserves are low, sir. Would you like to enable Battery Saver?',
+            title: 'Akku fast leer ($level%)',
+            description: 'Der Akku ist fast leer. Soll ich den Sparmodus einschalten?',
             actionGoal: 'Turn on battery saver',
-            spokenPrompt: 'Sir, power reserves have reached $level percent. Should I activate Battery Saver protocol to preserve power?',
-            actionLabel: 'Battery Saver',
+            spokenPrompt: 'Dein Akku hat nur noch $level Prozent. Soll ich den Sparmodus einschalten?',
+            actionLabel: 'Sparmodus',
             timestamp: now,
           );
           notifyListeners();
@@ -163,11 +163,11 @@ class ProactiveAgentService extends ChangeNotifier {
         final dedupId = 'night_prompt_${now.year}_${now.month}_${now.day}';
         _currentSuggestion = ProactiveSuggestion(
           id: dedupId,
-          title: 'Night Mode Available',
-          description: "It's late evening, sir. Shall I engage Night Protocol and prepare your environment for sleep?",
+          title: 'Nachtmodus verfügbar',
+          description: 'Es ist spät. Soll ich den Nachtmodus einschalten?',
           actionGoal: 'turn on night mode',
-          spokenPrompt: "It's night time, sir. Should I turn on the night mode?",
-          actionLabel: 'Turn On',
+          spokenPrompt: 'Es ist Nacht. Soll ich den Nachtmodus einschalten?',
+          actionLabel: 'Einschalten',
           timestamp: now,
         );
         notifyListeners();
@@ -181,11 +181,11 @@ class ProactiveAgentService extends ChangeNotifier {
         final dedupId = 'study_prompt_${now.year}_${now.month}_${now.day}';
         _currentSuggestion = ProactiveSuggestion(
           id: dedupId,
-          title: 'Study Protocol Session',
-          description: 'Time for your afternoon focus session. Ready to silence distractions and adjust luminosity, sir.',
+          title: 'Lernzeit',
+          description: 'Zeit zum Konzentrieren. Soll ich Ablenkungen stumm schalten?',
           actionGoal: 'study mode',
-          spokenPrompt: 'Sir, it is time for your afternoon study and focus session. Shall I engage Study Protocol and silence distractions?',
-          actionLabel: 'Engage',
+          spokenPrompt: 'Es ist Zeit zum Lernen. Soll ich Ablenkungen stumm schalten?',
+          actionLabel: 'Starten',
           timestamp: now,
         );
         notifyListeners();
@@ -204,11 +204,11 @@ class ProactiveAgentService extends ChangeNotifier {
           final dedupId = 'todo_prompt_${now.year}_${now.month}_${now.day}';
           _currentSuggestion = ProactiveSuggestion(
             id: dedupId,
-            title: '$count $taskWord Pending on Agenda',
-            description: 'Reminder: "${top.title}" requires your attention, sir.',
+            title: 'Offene Aufgaben: $count',
+            description: 'Erinnerung: „${top.title}“ ist noch offen.',
             actionGoal: 'Show my tasks',
-            spokenPrompt: "Sir, you have $count $taskWord remaining on your agenda today, including '${top.title}'. Shall I read your pending to-do list?",
-            actionLabel: 'Review Tasks',
+            spokenPrompt: 'Du hast heute noch offene Aufgaben: $count, darunter ${top.title}. Soll ich die Liste vorlesen?',
+            actionLabel: 'Ansehen',
             timestamp: now,
           );
           notifyListeners();
@@ -223,10 +223,10 @@ class ProactiveAgentService extends ChangeNotifier {
         final dedupId = 'morning_prompt_${now.year}_${now.month}_${now.day}';
         _currentSuggestion = ProactiveSuggestion(
           id: dedupId,
-          title: 'Morning Briefing Available',
-          description: 'Ready to deliver weather, schedule, and today’s top headlines, sir.',
+          title: 'Morgen-Briefing verfügbar',
+          description: 'Wetter, Termine und Nachrichten sind bereit.',
           actionGoal: 'Good morning',
-          spokenPrompt: "Good morning, sir. Would you like your morning briefing with today's weather, schedule, and headlines?",
+          spokenPrompt: 'Guten Morgen. Möchtest du dein Briefing mit Wetter, Terminen und Nachrichten?',
           actionLabel: 'Briefing',
           timestamp: now,
         );
@@ -283,22 +283,22 @@ class ProactiveAgentService extends ChangeNotifier {
       case 'night':
         suggestion = ProactiveSuggestion(
           id: 'test_night_${now.millisecondsSinceEpoch}',
-          title: 'Night Mode Prompt (Test)',
-          description: "It's late evening, sir. Shall I engage Night Protocol and prepare for sleep?",
+          title: 'Nachtmodus verfügbar',
+          description: 'Es ist spät. Soll ich den Nachtmodus einschalten?',
           actionGoal: 'turn on night mode',
-          spokenPrompt: "It's night time, sir. Should I turn on the night mode?",
-          actionLabel: 'Turn On',
+          spokenPrompt: 'Es ist Nacht. Soll ich den Nachtmodus einschalten?',
+          actionLabel: 'Einschalten',
           timestamp: now,
         );
         break;
       case 'study':
         suggestion = ProactiveSuggestion(
           id: 'test_study_${now.millisecondsSinceEpoch}',
-          title: 'Study Protocol Session (Test)',
-          description: 'Ready to silence distractions and adjust luminosity, sir.',
+          title: 'Lernzeit',
+          description: 'Zeit zum Konzentrieren. Soll ich Ablenkungen stumm schalten?',
           actionGoal: 'study mode',
-          spokenPrompt: 'Sir, it is time for your afternoon study and focus session. Shall I engage Study Protocol and silence distractions?',
-          actionLabel: 'Engage',
+          spokenPrompt: 'Es ist Zeit zum Lernen. Soll ich Ablenkungen stumm schalten?',
+          actionLabel: 'Starten',
           timestamp: now,
         );
         break;
@@ -328,10 +328,10 @@ class ProactiveAgentService extends ChangeNotifier {
       case 'morning':
         suggestion = ProactiveSuggestion(
           id: 'test_morning_${now.millisecondsSinceEpoch}',
-          title: 'Morning Briefing (Test)',
-          description: 'Weather, schedule and top news headlines ready, sir.',
+          title: 'Morgen-Briefing verfügbar',
+          description: 'Wetter, Termine und Nachrichten sind bereit.',
           actionGoal: 'good morning',
-          spokenPrompt: "Good morning, sir. Would you like your morning briefing with today's weather, schedule, and headlines?",
+          spokenPrompt: 'Guten Morgen. Möchtest du dein Briefing mit Wetter, Terminen und Nachrichten?',
           actionLabel: 'Briefing',
           timestamp: now,
         );
@@ -398,12 +398,12 @@ Output ONLY a JSON array of strings:
     final automation = ScreenAutomationService.instance;
     final isOnline = await automation.isServiceEnabled();
     if (!isOnline) {
-      return 'Screen automation accessibility service is currently disabled, sir. Please enable it in Settings so I can observe your screen.';
+      return 'Die Bedienungshilfe ist aus. Bitte aktiviere sie in den Einstellungen.';
     }
 
     final dump = await automation.dumpScreen();
     if (dump.isEmpty) {
-      return 'The active screen appears to be blank or inaccessible at this moment, sir.';
+      return 'Der Bildschirm ist gerade leer oder nicht lesbar.';
     }
 
     final query = userQuestion?.trim().isNotEmpty == true
@@ -417,14 +417,14 @@ $dump
 
 User Question: "$query"
 
-Explain clearly and concisely in natural spoken English (2 to 3 sentences) what is on the screen and what the user can do next. Always address the user as "sir".
+Explain clearly and concisely in natural spoken German (2 to 3 sentences) what is on the screen and what the user can do next. Use the Du-Form and never say "sir".
 ''';
 
     try {
       final reply = await AiService.instance.chat(message: prompt);
       return reply.trim();
     } catch (_) {
-      return 'I can see the active screen elements, sir. Let me know what specific action you would like me to take on it.';
+      return 'Ich sehe den Bildschirm. Was soll ich damit tun?';
     }
   }
 
