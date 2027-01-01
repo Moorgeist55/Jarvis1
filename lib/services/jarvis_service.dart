@@ -93,7 +93,7 @@ class JarvisService extends ChangeNotifier {
   String _lastUserSpeech = '';
   String get lastUserSpeech => _lastUserSpeech;
 
-  String _lastJarvisSpeech = 'At your service, sir. Say "Hey Jarvis" anytime.';
+  String _lastJarvisSpeech = 'Ich bin bereit. Sag jederzeit „Hey Jarvis“.';
   String get lastJarvisSpeech => _lastJarvisSpeech;
 
   String _statusMessage = 'STANDBY // SAY "HEY JARVIS"';
@@ -439,14 +439,14 @@ class JarvisService extends ChangeNotifier {
       _wakeUp();
       ensureAlwaysOnRunning();
       const msg =
-          'Always-On continuous listening active, sir. Say "Hey Jarvis" anytime.';
+          'Ich höre jetzt dauerhaft zu. Sag jederzeit „Hey Jarvis“.';
       _lastJarvisSpeech = msg;
       _statusMessage = 'STANDBY // SAY "HEY JARVIS"';
       notifyListeners();
       await _voice.speak(msg);
     } else {
       stopAlwaysOn();
-      const msg = 'Always-On listening standby, sir.';
+      const msg = 'Dauerhaftes Zuhören ist in Bereitschaft.';
       _lastJarvisSpeech = msg;
       _statusMessage = 'READY // TAP TO TALK';
       notifyListeners();
@@ -704,7 +704,7 @@ class JarvisService extends ChangeNotifier {
         _statusMessage = 'CONFIRMED // ENGAGING ${suggestion.title.toUpperCase()}';
         notifyListeners();
 
-        const ack = 'Right away, sir. Executing now.';
+        const ack = 'Alles klar, ich mache das jetzt.';
         _lastJarvisSpeech = ack;
         _phase = JarvisPhase.speaking;
         notifyListeners();
@@ -715,7 +715,7 @@ class JarvisService extends ChangeNotifier {
       } else if (isNegative) {
         _phase = JarvisPhase.speaking;
         _statusMessage = 'DISMISSED // STANDING DOWN';
-        const ack = 'Understood, sir. Standing by.';
+        const ack = 'Verstanden, ich warte.';
         _lastJarvisSpeech = ack;
         notifyListeners();
         await _voice.speak(ack);
@@ -798,7 +798,7 @@ class JarvisService extends ChangeNotifier {
       _executor.cancel();
       _phase = JarvisPhase.speaking;
       _statusMessage = 'PROTOCOL ABORTED // STANDING DOWN';
-      const speech = 'Aborting task immediately, sir.';
+      const speech = 'Ich breche die Aufgabe sofort ab.';
       _lastJarvisSpeech = speech;
       notifyListeners();
       await _voice.speak(speech);
@@ -896,7 +896,7 @@ class JarvisService extends ChangeNotifier {
         lower == 'enable always on') {
       await SettingsService.instance.setJarvisAlwaysOn(true);
       ensureAlwaysOnRunning();
-      const reply = 'Always-on continuous listening engaged, sir.';
+      const reply = 'Dauerhaftes Zuhören ist an.';
       _lastJarvisSpeech = reply;
       _phase = JarvisPhase.speaking;
       _statusMessage = 'ALWAYS-ON RECEPTORS ACTIVE';
@@ -911,7 +911,7 @@ class JarvisService extends ChangeNotifier {
         lower == 'stop always on') {
       await SettingsService.instance.setJarvisAlwaysOn(false);
       stopAlwaysOn();
-      const reply = 'Always-on continuous listening deactivated, sir.';
+      const reply = 'Dauerhaftes Zuhören ist aus.';
       _lastJarvisSpeech = reply;
       _phase = JarvisPhase.speaking;
       _statusMessage = 'READY // TAP TO TALK';
@@ -935,7 +935,7 @@ class JarvisService extends ChangeNotifier {
       final factsCount = ConversationalMemoryService.instance.facts.length;
       final workflowCount = WorkflowService.instance.workflows.length;
       final reply =
-          'Hermes self-evolution cycle completed, sir. Synthesized $factsCount user memory facts and $workflowCount active protocols across SOUL.md, USER.md, and AGENT.md.';
+          'Selbstlern-Durchlauf abgeschlossen. $factsCount Fakten und $workflowCount Abläufe wurden in SOUL.md, USER.md und AGENT.md zusammengeführt.';
       _lastJarvisSpeech = reply;
       _phase = JarvisPhase.speaking;
       _statusMessage = 'SELF-EVOLUTION COMPLETE';
@@ -953,7 +953,7 @@ class JarvisService extends ChangeNotifier {
         lower == 'multitask dialog' ||
         lower == 'decoupler dialog') {
       _showModalSafely(const BrainDumpDialog());
-      const reply = 'Multi-Task Decoupler interface opened, sir. Ready for your compound instructions.';
+      const reply = 'Ich bin bereit für deine Aufgaben. Nenn mir gern mehrere auf einmal.';
       _lastJarvisSpeech = reply;
       _phase = JarvisPhase.speaking;
       _statusMessage = 'MULTI-TASK DECOUPLER ACTIVE';
@@ -972,8 +972,8 @@ class JarvisService extends ChangeNotifier {
         notifyListeners();
         final skill = await MacroRecorderService.instance.stopRecording();
         final reply = skill != null
-            ? 'Macro "${skill.goal}" successfully recorded and codified into AGENT.md, sir.'
-            : 'Macro recording concluded, sir.';
+            ? 'Das Makro „${skill.goal}“ wurde aufgenommen und gespeichert.'
+            : 'Die Makro-Aufnahme ist beendet.';
         _lastJarvisSpeech = reply;
         _phase = JarvisPhase.speaking;
         _statusMessage = 'MACRO CODIFIED';
@@ -991,7 +991,7 @@ class JarvisService extends ChangeNotifier {
           .replaceFirst(RegExp(r'^(record\s+macro|start\s+recording|teach\s+jarvis)\s+', caseSensitive: false), '')
           .trim();
       await MacroRecorderService.instance.startRecording(macroGoal.isNotEmpty ? macroGoal : 'Custom Task');
-      final reply = 'Macro recording engaged for "${macroGoal.isNotEmpty ? macroGoal : 'Custom Task'}", sir. Demonstrate the actions on your screen and say "save macro" when finished.';
+      final reply = 'Ich nehme jetzt das Makro „${macroGoal.isNotEmpty ? macroGoal : 'Eigene Aufgabe'}“ auf. Zeig mir die Schritte und sag danach „save macro“.';
       _lastJarvisSpeech = reply;
       _phase = JarvisPhase.speaking;
       _statusMessage = 'RECORDING MACRO: ${macroGoal.toUpperCase()}';
@@ -1007,7 +1007,7 @@ class JarvisService extends ChangeNotifier {
           .trim();
       final match = await SkillMemoryService.instance.findMatch(macroName);
       if (match != null) {
-        final reply = 'Executing macro "${match.goal}", sir.';
+        final reply = 'Ich führe das Makro „${match.goal}“ aus.';
         _lastJarvisSpeech = reply;
         _phase = JarvisPhase.speaking;
         _statusMessage = 'REPLAYING MACRO: ${match.goal.toUpperCase()}';
@@ -1015,7 +1015,7 @@ class JarvisService extends ChangeNotifier {
         await _voice.speak(reply);
         await MacroRecorderService.instance.replaySkill(match);
       } else {
-        final reply = 'I could not find a recorded macro matching "$macroName", sir.';
+        final reply = 'Ich habe kein Makro namens „$macroName“ gefunden.';
         _lastJarvisSpeech = reply;
         _phase = JarvisPhase.speaking;
         notifyListeners();
@@ -1036,7 +1036,7 @@ class JarvisService extends ChangeNotifier {
       _statusMessage = 'OPTICAL SENSORS ACTIVE // SCANNING';
       notifyListeners();
 
-      const ack = 'Optical sensors engaged, sir. Inspecting the subject now.';
+      const ack = 'Kamera ist an. Ich sehe mir das an.';
       _lastJarvisSpeech = ack;
       _phase = JarvisPhase.speaking;
       notifyListeners();
@@ -1116,7 +1116,7 @@ class JarvisService extends ChangeNotifier {
       _statusMessage = 'COMPUTING // SUMMARIZING ARTICLE';
       notifyListeners();
 
-      final ack = 'Analyzing foreground screen article, sir. One moment.';
+      final ack = 'Ich lese den Artikel auf dem Bildschirm. Einen Moment.';
       _lastJarvisSpeech = ack;
       _phase = JarvisPhase.speaking;
       notifyListeners();
@@ -1244,11 +1244,11 @@ class JarvisService extends ChangeNotifier {
       String reply;
       if (isOff) {
         await AirGestureService.instance.stop();
-        reply = 'Iron Man zero-touch air gesture sensors disengaged, sir.';
+        reply = 'Die Luftgesten sind aus.';
       } else {
         await AirGestureService.instance.start();
         reply =
-            'Zero-touch air gestures engaged, sir. Wave hand to skip music, hover palm to pause, or double wave for instant screenshot.';
+            'Die Luftgesten sind an. Winken überspringt Musik, Hand halten pausiert, doppelt winken macht einen Screenshot.';
       }
       _lastJarvisSpeech = reply;
       _phase = JarvisPhase.speaking;
@@ -1298,7 +1298,7 @@ class JarvisService extends ChangeNotifier {
           .trim();
       final res = await PolyglotDiplomatService.instance
           .translate(text: phrase, toLang: target);
-      final reply = 'Translated to $target, sir: $res';
+      final reply = 'Übersetzt auf $target: $res';
       _lastJarvisSpeech = reply;
       _phase = JarvisPhase.speaking;
       notifyListeners();
@@ -1317,7 +1317,7 @@ class JarvisService extends ChangeNotifier {
       notifyListeners();
       _showModalSafely(const PolyglotDiplomatDialog());
       const reply =
-          'Polyglot Diplomat active, sir. Ready for real-time diplomatic two-way voice translation.';
+          'Der Übersetzer ist bereit für ein Gespräch in beide Richtungen.';
       _lastJarvisSpeech = reply;
       _phase = JarvisPhase.speaking;
       notifyListeners();
@@ -1359,11 +1359,11 @@ class JarvisService extends ChangeNotifier {
       String reply;
       if (isOff) {
         await FloatingCopilotService.instance.hideOverlay();
-        reply = 'Floating co-pilot dismissed, sir.';
+        reply = 'Die schwebende Assistentin ist ausgeblendet.';
       } else {
         await FloatingCopilotService.instance.activateOverlay();
         reply =
-            'Holographic floating co-pilot active, sir. Standing by above active applications with contextual screen triage.';
+            'Ich schwebe jetzt über deinen Apps und helfe dir mit dem Bildschirm.';
       }
       _lastJarvisSpeech = reply;
       _phase = JarvisPhase.speaking;
@@ -1404,7 +1404,7 @@ class JarvisService extends ChangeNotifier {
       _statusMessage = 'DECOUPLING MULTI-TASK DUMP';
       notifyListeners();
       const ack =
-          'Deconstructing your multi-task dump into parallel directives, sir. Executing now.';
+          'Ich teile das in einzelne Aufgaben auf und fange an.';
       _lastJarvisSpeech = ack;
       _phase = JarvisPhase.speaking;
       notifyListeners();
@@ -1436,7 +1436,7 @@ class JarvisService extends ChangeNotifier {
       _statusMessage = 'REAL-TIME OPTICAL HUD SOLVER';
       notifyListeners();
       _showModalSafely(const OpticalSolverDialog());
-      const ack = 'Target acquired in optical viewfinder, sir. Solving now.';
+      const ack = 'Ich habe es im Bild und löse es jetzt.';
       _lastJarvisSpeech = ack;
       _phase = JarvisPhase.speaking;
       notifyListeners();
@@ -1468,7 +1468,7 @@ class JarvisService extends ChangeNotifier {
       notifyListeners();
       _showModalSafely(const NetworkAuditDialog());
       const ack =
-          'Initiating tactical network cyber security audit on your local subnet, sir.';
+          'Ich prüfe jetzt die Sicherheit deines Netzwerks.';
       _lastJarvisSpeech = ack;
       _phase = JarvisPhase.speaking;
       notifyListeners();
@@ -1595,8 +1595,8 @@ class JarvisService extends ChangeNotifier {
       final res = await PhoneStorageService.instance.listFiles(folder: 'Download');
       final files = (res['files'] as List?)?.map((e) => e.toString()).take(5).join(', ') ?? '';
       final reply = files.isNotEmpty
-          ? 'Files located in your Download directory include: $files, sir.'
-          : 'Your Download directory is currently empty, sir.';
+          ? 'Diese Dateien sind in deinem Download-Ordner: $files.'
+          : 'Dein Download-Ordner ist gerade leer.';
       _lastJarvisSpeech = reply;
       _phase = JarvisPhase.speaking;
       _statusMessage = 'STORAGE INDEXED';
@@ -1645,8 +1645,8 @@ Mastering the boundless road.
       );
 
       final reply = res['success'] == true
-          ? 'I have created the file "$fileName" directly in your Downloads directory and written the contents into it, sir. Executed directly without accessing system settings or file managers.'
-          : 'Storage operation encountered an exception: ${res['message'] ?? 'Permission or I/O failure'}, sir.';
+          ? 'Ich habe die Datei „$fileName“ in deinem Download-Ordner erstellt und den Inhalt hineingeschrieben.'
+          : 'Beim Speichern gab es einen Fehler: ${res['message'] ?? 'Berechtigung oder Schreibfehler'}.';
 
       _lastJarvisSpeech = reply;
       _phase = JarvisPhase.speaking;
@@ -1921,7 +1921,7 @@ Mastering the boundless road.
       notifyListeners();
 
       final summary = await JarvisToolsService.instance.getSystemDiagnostics();
-      final delivery = '$summary How else may I assist you today, sir?';
+      final delivery = '$summary Kann ich noch etwas für dich tun?';
       _lastJarvisSpeech = delivery;
       _phase = JarvisPhase.speaking;
       _statusMessage = 'SYSTEMS NOMINAL';
@@ -1945,8 +1945,8 @@ Mastering the boundless road.
       final level = battery['level'] as int;
       final isCharging = battery['isCharging'] as bool;
       final reply = level >= 0
-          ? 'Your battery is currently at $level%, ${isCharging ? 'and charging' : 'discharging normally'}, sir. We have ample power for your tasks. Do you need anything else, sir?'
-          : 'Battery telemetry is currently unavailable, sir. Is there anything else I can check for you?';
+          ? 'Dein Akku hat $level% und ${isCharging ? 'lädt gerade' : 'entlädt sich normal'}. Brauchst du noch etwas?'
+          : 'Ich kann den Akkustand gerade nicht abrufen. Kann ich etwas anderes prüfen?';
       _lastJarvisSpeech = reply;
       _phase = JarvisPhase.speaking;
       notifyListeners();
@@ -1965,7 +1965,7 @@ Mastering the boundless road.
       notifyListeners();
 
       await JarvisToolsService.instance.setTorch(true);
-      const delivery = 'Flashlight is on, sir. Let me know when you would like it switched off.';
+      const delivery = 'Die Taschenlampe ist an. Sag mir, wann ich sie ausschalten soll.';
       _lastJarvisSpeech = delivery;
       _phase = JarvisPhase.speaking;
       _statusMessage = 'TORCH ACTIVE';
@@ -1983,7 +1983,7 @@ Mastering the boundless road.
       notifyListeners();
 
       await JarvisToolsService.instance.setTorch(false);
-      const delivery = 'Flashlight is deactivated, sir. Anything else I can do for you?';
+      const delivery = 'Die Taschenlampe ist aus. Kann ich noch etwas tun?';
       _lastJarvisSpeech = delivery;
       _phase = JarvisPhase.speaking;
       _statusMessage = 'TORCH OFFLINE';
@@ -2001,7 +2001,7 @@ Mastering the boundless road.
         lower == 'date' ||
         lower.contains('what day is it')) {
       final dt = JarvisToolsService.instance.getCurrentDateTime();
-      final reply = 'It is currently $dt, sir. How else may I assist you today?';
+      final reply = 'Es ist jetzt $dt. Kann ich sonst noch helfen?';
       _lastJarvisSpeech = reply;
       _phase = JarvisPhase.speaking;
       _statusMessage = 'TEMPORAL DIAGNOSTICS';
@@ -2051,7 +2051,7 @@ Mastering the boundless road.
     if (lower.startsWith('call ') && !lower.contains('screen')) {
       final name = trimmed.substring(5).trim();
       if (name.isNotEmpty) {
-        final ack = 'Locating coordinates to call $name for you, sir. One moment.';
+        final ack = 'Ich suche die Nummer, um $name anzurufen. Einen Moment.';
         _phase = JarvisPhase.speaking;
         _lastJarvisSpeech = ack;
         _statusMessage = 'CONTACT DIALER // $name'.toUpperCase();
@@ -2283,7 +2283,7 @@ Mastering the boundless road.
 
         final ack = intent.spoken.isNotEmpty
             ? intent.spoken
-            : 'Right away, sir. Calibrating your settings environment now.';
+            : 'Alles klar, ich passe deine Einstellungen an.';
         _lastJarvisSpeech = ack;
         _phase = JarvisPhase.speaking;
         _statusMessage = 'CALIBRATING WORKFLOW PROTOCOL';
@@ -2307,7 +2307,7 @@ Mastering the boundless road.
           notifyListeners();
           await _voice.speak(match.spokenConfirmation);
         } else {
-          const fallback = 'All settings have been calibrated for you, sir. Let me know if you need anything else.';
+          const fallback = 'Ich habe alles eingestellt. Sag Bescheid, wenn du noch etwas brauchst.';
           _lastJarvisSpeech = fallback;
           _phase = JarvisPhase.speaking;
           _statusMessage = 'PROTOCOL ACTIVE';
@@ -2390,8 +2390,8 @@ Mastering the boundless road.
         final level = battery['level'] as int;
         final isCharging = battery['isCharging'] as bool;
         final battReply = level >= 0
-            ? 'Your battery is currently at $level%, ${isCharging ? 'and charging' : 'discharging normally'}, sir. We have plenty of power. Do you need anything else, sir?'
-            : 'Battery level telemetry is currently unavailable, sir. Is there anything else I can check?';
+            ? 'Dein Akku hat $level% und ${isCharging ? 'lädt gerade' : 'entlädt sich normal'}. Brauchst du noch etwas?'
+            : 'Ich kann den Akkustand gerade nicht abrufen. Kann ich etwas anderes prüfen?';
 
         _lastJarvisSpeech = battReply;
         _phase = JarvisPhase.speaking;
@@ -2405,7 +2405,7 @@ Mastering the boundless road.
         notifyListeners();
 
         final dt = JarvisToolsService.instance.getCurrentDateTime();
-        final reply = 'It is currently $dt, sir. How else may I be of service today?';
+        final reply = 'Es ist jetzt $dt. Kann ich sonst noch helfen?';
         _lastJarvisSpeech = reply;
         notifyListeners();
         await _voice.speak(reply);
@@ -2419,8 +2419,8 @@ Mastering the boundless road.
 
         await JarvisToolsService.instance.setTorch(on);
         final reply = on
-            ? 'Flashlight is on, sir. Let me know when you would like it switched off.'
-            : 'Flashlight is deactivated, sir. Anything else I can do for you?';
+            ? 'Die Taschenlampe ist an. Sag mir, wann ich sie ausschalten soll.'
+            : 'Die Taschenlampe ist aus. Kann ich noch etwas tun?';
         _lastJarvisSpeech = reply;
         _phase = JarvisPhase.speaking;
         _statusMessage = on ? 'TORCH ACTIVE' : 'TORCH OFFLINE';
@@ -2477,7 +2477,7 @@ Mastering the boundless road.
               .trim();
           if (taskText.isEmpty) taskText = 'Review task';
           await TodoService.instance.addTask(taskText);
-          final reply = 'I have added "$taskText" to your to-do agenda, sir. Anything else?';
+          final reply = 'Ich habe „$taskText“ zu deinen Aufgaben hinzugefügt. Noch etwas?';
           _lastJarvisSpeech = reply;
           _phase = JarvisPhase.speaking;
           _statusMessage = 'TODO ITEM RECORDED';
@@ -2504,7 +2504,7 @@ Mastering the boundless road.
             title: 'Voice Note ${DateTime.now().month}/${DateTime.now().day}',
             content: noteContent,
           );
-          final reply = 'Note saved in your personal knowledge base, sir: "$noteContent".';
+          final reply = 'Die Notiz ist gespeichert: „$noteContent“.';
           _lastJarvisSpeech = reply;
           _phase = JarvisPhase.speaking;
           _statusMessage = 'KNOWLEDGE RECORD SAVED';
@@ -2531,7 +2531,7 @@ Mastering the boundless road.
             dateTime: DateTime.now().add(const Duration(hours: 1)),
             isReminder: true,
           );
-          final reply = 'I have set a reminder for "$reminderText", sir.';
+          final reply = 'Ich habe eine Erinnerung für „$reminderText“ gestellt.';
           _lastJarvisSpeech = reply;
           _phase = JarvisPhase.speaking;
           _statusMessage = 'REMINDER SCHEDULED';
@@ -2561,7 +2561,7 @@ Mastering the boundless road.
           emailReply = await InboxService.instance.getEmailSummary();
         } else {
           final triage = await EmailTriageService.instance.triageEmail(trimmed);
-          emailReply = '${triage.summary} Priority is flagged as ${triage.priority.name}. Would you like me to open a draft reply for you, sir?';
+          emailReply = '${triage.summary} Priorität: ${triage.priority.name}. Soll ich einen Antwortentwurf öffnen?';
         }
 
         _lastJarvisSpeech = emailReply;
@@ -2590,7 +2590,7 @@ Mastering the boundless road.
           await _voice.speak(smsReply);
         } else {
           final draftText = await MessageDraftingService.instance.draftMessageContent(prompt: trimmed);
-          final reply = 'I have prepared this message draft for you, sir: "$draftText". Would you like me to dispatch it?';
+          final reply = 'Ich habe diesen Entwurf für dich: „$draftText“. Soll ich ihn senden?';
           _lastJarvisSpeech = reply;
           _phase = JarvisPhase.speaking;
           _statusMessage = 'MESSAGE DRAFT PREPARED';
@@ -2609,8 +2609,8 @@ Mastering the boundless road.
       case JarvisIntentType.vision:
         final isScreen = trimmed.toLowerCase().contains('screen');
         final ack = isScreen
-            ? 'Scanning active screen elements, sir.'
-            : 'Jarvis Eye optical sensors engaged, sir. Inspecting the subject now.';
+            ? 'Ich lese den Bildschirm.'
+            : 'Kamera ist an. Ich sehe mir das an.';
         _lastJarvisSpeech = ack;
         _phase = JarvisPhase.speaking;
         _statusMessage = 'OPTICAL SENSORS ACTIVE';
@@ -2659,8 +2659,8 @@ Mastering the boundless road.
         if (lowerMacro.startsWith('stop recording') || lowerMacro.startsWith('save macro')) {
           final skill = await MacroRecorderService.instance.stopRecording();
           final reply = skill != null
-              ? 'Macro "${skill.goal}" saved and codified into AGENT.md, sir.'
-              : 'Macro recording concluded, sir.';
+              ? 'Das Makro „${skill.goal}“ ist gespeichert.'
+              : 'Die Makro-Aufnahme ist beendet.';
           _lastJarvisSpeech = reply;
           _phase = JarvisPhase.speaking;
           notifyListeners();
@@ -2669,14 +2669,14 @@ Mastering the boundless road.
           final macroName = trimmed.replaceFirst(RegExp(r'^(run|replay)\s+macro\s+', caseSensitive: false), '').trim();
           final match = await SkillMemoryService.instance.findMatch(macroName);
           if (match != null) {
-            final reply = 'Replaying macro "${match.goal}", sir.';
+            final reply = 'Ich spiele das Makro „${match.goal}“ ab.';
             _lastJarvisSpeech = reply;
             _phase = JarvisPhase.speaking;
             notifyListeners();
             await _voice.speak(reply);
             await MacroRecorderService.instance.replaySkill(match);
           } else {
-            final reply = 'No matching macro found for "$macroName", sir.';
+            final reply = 'Ich habe kein Makro namens „$macroName“ gefunden.';
             _lastJarvisSpeech = reply;
             _phase = JarvisPhase.speaking;
             notifyListeners();
@@ -2685,7 +2685,7 @@ Mastering the boundless road.
         } else {
           final goal = intent.toolArg ?? 'Custom Task';
           await MacroRecorderService.instance.startRecording(goal);
-          final reply = 'Macro recording started for "$goal", sir. Perform your actions, then say "save macro".';
+          final reply = 'Die Aufnahme für „$goal“ läuft. Führ die Schritte aus und sag dann „save macro“.';
           _lastJarvisSpeech = reply;
           _phase = JarvisPhase.speaking;
           notifyListeners();
@@ -2705,11 +2705,11 @@ Mastering the boundless road.
         String gestureReply;
         if (isOff) {
           await AirGestureService.instance.stop();
-          gestureReply = 'Iron Man zero-touch air gesture sensors disengaged, sir.';
+          gestureReply = 'Die Luftgesten sind aus.';
         } else {
           await AirGestureService.instance.start();
           gestureReply =
-              'Zero-touch air gestures engaged, sir. Wave over the screen to skip tracks, hover palm to pause, or double wave for instant screenshot.';
+              'Die Luftgesten sind an. Winken überspringt Titel, Hand halten pausiert, doppelt winken macht einen Screenshot.';
         }
         _lastJarvisSpeech = gestureReply;
         _phase = JarvisPhase.speaking;
@@ -2735,7 +2735,7 @@ Mastering the boundless road.
         notifyListeners();
         _showModalSafely(const PolyglotDiplomatDialog());
         const transAck =
-            'Polyglot Diplomat initialized, sir. Ready for real-time diplomatic translation.';
+            'Der Übersetzer ist bereit.';
         _lastJarvisSpeech = transAck;
         _phase = JarvisPhase.speaking;
         notifyListeners();
@@ -2763,11 +2763,11 @@ Mastering the boundless road.
         String copilotReply;
         if (isHide) {
           await FloatingCopilotService.instance.hideOverlay();
-          copilotReply = 'Floating co-pilot dismissed, sir.';
+          copilotReply = 'Die schwebende Assistentin ist ausgeblendet.';
         } else {
           await FloatingCopilotService.instance.activateOverlay();
           copilotReply =
-              'Holographic floating co-pilot active, sir. Hovering over active applications with live screen context triage.';
+              'Ich schwebe jetzt über deinen Apps und sehe den Bildschirm mit.';
         }
         _lastJarvisSpeech = copilotReply;
         _phase = JarvisPhase.speaking;
@@ -2824,7 +2824,7 @@ Mastering the boundless road.
         break;
 
       case JarvisIntentType.multistep:
-        final ack = 'Initiating multi-step execution protocol for you, sir.';
+        final ack = 'Ich erledige das in mehreren Schritten.';
         _lastJarvisSpeech = ack;
         _phase = JarvisPhase.speaking;
         _statusMessage = 'MULTI-STEP PROTOCOL';
@@ -2832,7 +2832,7 @@ Mastering the boundless road.
         await _voice.speak(ack);
 
         final steps = await ProactiveAgentService.instance.planMultiStepGoal(trimmed);
-        final planSpoken = 'I have broken down this goal into ${steps.length} sequential steps, sir: ${steps.join("; ")}. Commencing first step now.';
+        final planSpoken = 'Ich habe das in ${steps.length} Schritte aufgeteilt: ${steps.join("; ")}. Ich starte mit dem ersten.';
         _lastJarvisSpeech = planSpoken;
         notifyListeners();
         await _voice.speak(planSpoken);
@@ -2849,7 +2849,7 @@ Mastering the boundless road.
         if (SettingsService.instance.confirmRiskyActions) {
           final assessment = SecurityAlertService.instance.evaluateActionRisk(goal);
           if (assessment.requiresConfirmation) {
-            final confirmPrompt = 'Sir, this action involves high-risk operations: ${assessment.reason}. Do you confirm execution?';
+            final confirmPrompt = 'Diese Aktion ist riskant: ${assessment.reason}. Soll ich sie wirklich ausführen?';
             _lastJarvisSpeech = confirmPrompt;
             _phase = JarvisPhase.speaking;
             _statusMessage = 'CONFIRMATION REQUIRED // HIGH RISK';
@@ -2863,7 +2863,7 @@ Mastering the boundless road.
         _currentTaskGoal = goal;
         final ack = intent.spoken.isNotEmpty
             ? intent.spoken
-            : 'Right away, sir. I will take care of that on your device right now.';
+            : 'Alles klar, ich kümmere mich sofort darum.';
         _lastJarvisSpeech = ack;
         _phase = JarvisPhase.speaking;
         _statusMessage = 'PROTOCOL ENGAGED // $goal'.toUpperCase();
@@ -2880,20 +2880,20 @@ Mastering the boundless road.
         // 3. Deliver completion with caring follow-up
         _phase = JarvisPhase.speaking;
         if (status == TaskStatus.success) {
-          const successSpeech = 'I have completed that task for you, sir. Is there anything else you need?';
+          const successSpeech = 'Die Aufgabe ist erledigt. Brauchst du noch etwas?';
           _lastJarvisSpeech = successSpeech;
           _statusMessage = 'PROTOCOL FINISHED // SUCCESS';
           notifyListeners();
           await _voice.speak(successSpeech);
         } else if (status == TaskStatus.cancelled) {
-          const cancelledSpeech = 'The task was cancelled, sir. What would you like me to do instead?';
+          const cancelledSpeech = 'Die Aufgabe wurde abgebrochen. Was soll ich stattdessen tun?';
           _lastJarvisSpeech = cancelledSpeech;
           _statusMessage = 'PROTOCOL CANCELLED';
           notifyListeners();
           await _voice.speak(cancelledSpeech);
         } else {
           const failedSpeech =
-              'I encountered an obstruction with that task on the screen, sir. Would you like me to try again?';
+              'Bei der Aufgabe gab es ein Hindernis. Soll ich es noch einmal versuchen?';
           _lastJarvisSpeech = failedSpeech;
           _statusMessage = 'PROTOCOL FAILED';
           notifyListeners();
